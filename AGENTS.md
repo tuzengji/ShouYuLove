@@ -48,7 +48,7 @@
   - **手机端动效**：触屏没有悬停，`scripts/next.js` 让滚动经过屏幕中央的那一个作品自动播放悬停动效（蜡笔圈、小爱心、荧光笔），首页与作品集都适用；`scripts/home.js` 让两只手在触屏上缓慢漂浮，首屏那只手随滚动略有视差。电脑端仍只在鼠标悬停时触发，系统开启「减少动态效果」时都不启用。用户认为电脑端「非常炫酷」而手机端「比较平常」，因此加了这两项。
   - **视觉约定**：暖白底、二维手绘插画、宋体与黑体，不用三维渲染、渐变光晕、大面积深色块和手写字体；电脑端的短句放得下就排成一行。
   - **旧页面**：`/the-studio/` 与 `/projects/<id>/` 仍是旧版三维页面并保留在运行白名单内，新版首页和作品集不再链接它们；它们的图标、分类名与简介由 `legacy_pages.py` 保持同步。`tests/project_navigation.js`、`tests/home_shortcut.js`、`tests/portfolio_scene.js` 针对旧版首页和作品集编写，对这两页已不适用。
-- 用中文交流；先看 Git 状态、README 与 [作品集维护说明](docs/portfolio-maintenance.md)。本机原工作树保留历史修改与删除，提交推送使用隔离克隆副本，避免误提交或清掉本机忽略资产。
+- 用中文交流；先看 Git 状态、README 与 [作品集维护说明](docs/portfolio-maintenance.md)。2026-12-03 起本机工作树的 HEAD 已对齐 `origin/main`，可以直接在本机提交推送，但只 `git add` 具体文件，不要 `git add -A`（工作区里有大量被忽略的本地资产）。`主站版本归档/` 已按用户要求于同日删除，`build_content.py` 的完整重建因此无法运行，旧页面只靠 `legacy_pages.py` 增量同步。
 - `/the-studio/` 与 `/projects/<id>/` 仍采用 Astra/Nuxt、GSAP、WebGL 的已导出运行时；不要恢复已退出的旧 garden/esbuild 工程。
 - **正文文本源**：以 `.content-source-path` 指向的 `/Users/wishingcat/ObsidianNotes/AI Study/爱心社/心创组主站-以手予爱.md` 为唯一正文源；修改文字、成员、作品介绍、署名、链接和 `入口：` 行时，先修改该原稿再构建或同步，`content-source.md` 为公开副本。「其他作品」默认隐藏作品集署名，单独开启署名的条目通过 `作品集署名：显示` 控制；核心创意与心创组内部使用保持显示署名。
 - **运行白名单与缓存**：以 `runtime-manifest.json` 保存精确运行白名单，使用 `scripts/runtime_snapshot.py` 校验或导出，发布与同步均逐个核对文件 SHA-256 及 5 个相对符号链接（`assets`、`webgl`、`sounds`、`images`、`lotties`）。版本化公共资源使用一年 `immutable` 缓存（内容变化必须更换对应版本常量），HTML 与 payload 使用 `no-cache`。保留上一版 `immutable` 模块地址，防止已打开页面延迟请求 404。

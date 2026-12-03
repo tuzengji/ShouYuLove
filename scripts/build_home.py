@@ -323,7 +323,8 @@ def uncovered(document):
     """Every character on the page must exist in both Chinese typefaces, or a system font would show through."""
     missing = set()
     for family in ("SylSans", "SylSong"):
-        glyphs = TTFont(font_file(family), lazy=True).getBestCmap()
+        with TTFont(font_file(family), lazy=True) as font:
+            glyphs = font.getBestCmap()
         missing |= {char for char in page_characters(document) if ord(char) > 0x20 and ord(char) not in glyphs}
     return sorted(missing)
 

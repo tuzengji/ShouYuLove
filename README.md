@@ -1,12 +1,12 @@
 # 以手予爱 ShouYuLove 主站
 
-[以手予爱](https://shouyulove.cn/) 是北京大学学生爱心社手语分社心创组的介绍主页与作品导航，采用 Astra/Nuxt、GSAP 和 WebGL 运行层。
+[以手予爱](https://shouyulove.cn/) 是北京大学学生爱心社手语分社心创组的介绍主页与作品导航，首页 `/` 与作品集 `/portfolio/` 是由 `scripts/build_home.py` 生成的二维手绘风轻量页面；`/the-studio/` 与 `/projects/<id>/` 仍是 Astra/Nuxt、GSAP 和 WebGL 的旧运行层。
 
-## 当前运行概览（2026-11-16）
+## 当前运行概览（2026-11-27）
 
-- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261116T055144Z-astra-home`（仓库提交 `2590e43`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **663 个运行文件、24 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `158,647,863` 字节。
-- **作品规模（15 个项目）**：包含 8 个核心创意、3 个心创组内部使用与 4 个其他作品；公开文字与多入口配置读取绑定正文源（公开副本为 `content-source.md`）。
-- **静态加速与源站分工**：大体积三维、图像与音频对象经私有 OSS 与 `assets.shouyulove.cn/v/20261020-flyinghands/`（`cdn-manifest.json` 311 项）分发；后续增量静态资源（`origin-asset-manifest.json` 300 项及 `project-entries.syl-v1-1-20261116.js`）、HTML 页面、外部跳转和私有访问统计由原 ECS 直接提供。腾讯旧机 `49.232.193.175` 已于 2026-10-28 重装退役，词典经本机直连 CLab。
+- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261127T151253Z-astra-home`（上一版本 `20261127T131121Z-astra-home`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **1,283 个运行文件、34 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `216,557,135` 字节。
+- **作品规模（25 个项目）**：包含 7 个核心创意、11 个手语游戏、3 个心创组与 4 个其他作品；公开文字与多入口配置读取绑定正文源（公开副本为 `content-source.md`）。
+- **静态加速与源站分工**：大体积三维、图像与音频对象经私有 OSS 与 `assets.shouyulove.cn/v/20261020-flyinghands/`（`cdn-manifest.json` 311 项）分发；后续增量静态资源（`origin-asset-manifest.json` 844 项，含新版首页与作品集的字体子集和作品图标）、HTML 页面、外部跳转和私有访问统计由原 ECS 直接提供。腾讯旧机 `49.232.193.175` 已于 2026-10-28 重装退役，词典经本机直连 CLab。
 - **说明文档索引**：[当前运维状态](docs/operations-current.md) 汇总服务器职责与近期全部上线变更；[作品集维护说明](docs/portfolio-maintenance.md) 记录目录排版、图标、字体与多入口按钮约定；[迁移与维护](迁移与维护.md) 说明服务与数据边界；[部署说明](deploy/README.md) 说明白名单发布与回滚流程；[验证记录](VALIDATION.md) 归档各版本验收证据。
 
 ## 近期重要更新
@@ -23,7 +23,7 @@
 
 作品集独立使用轻量 HTML，正式入口为 `/portfolio/`（旧 `/projects/` 308 跳转，详情页 `/projects/<id>/` 保留）。首屏直接展示图标、分类、名称、简介（或多入口按钮）与署名；首次绘制至少两秒后在后台加载完整原生三维场景，且不加载音乐。三维下载共用两路并发名额，页面隐藏后暂停新增下载、返回续载（见 [后台资源加载](docs/background-loading.md)）。首页只预载当前场景，心创组与页脚按需加载；版本化公共资源使用一年 `immutable` 缓存，HTML 和 payload 使用 `no-cache`。
 
-主站标识采用 [把爱递给你](project-logos/20261012-主站-把爱递给你/README.md)（`syl-v1-1-giving-heart`）；15 个项目共用柔和彩色系列图标（`project-logos/20261012-柔和彩色/` 及各新增项目独立图标目录）。中文采用狮尾四季春·加糖（当前 `syl-v1-1-shouxiaoyu-v2` 子集覆盖 565 字，作品集与首页多入口脚本另临时内嵌「配」字补充字形），英文采用 PSTimes 与 Helvetica Neue。
+主站标识采用 [把爱递给你](project-logos/20261012-主站-把爱递给你/README.md)（`syl-v1-1-giving-heart`），标签页图标为简化套印版。新版首页与作品集的作品图标为套印风格（`project-logos/20261127-套印/`，由 `scripts/icon_riso.py` 生成），标题用思源宋体、正文用思源黑体、西文字标用 Cormorant Garamond 斜体，构建时按页面用字裁剪。旧页面 `/the-studio/` 与 `/projects/<id>/` 仍用狮尾四季春·加糖（`syl-v1-1-shitingshuo` 子集覆盖 625 字）与 PSTimes。上面一段描述的是旧页面的加载机制，新版首页与作品集不加载三维场景。
 
 ## 验证、恢复与本地预览
 
@@ -47,7 +47,7 @@ python3 -B scripts/runtime_snapshot.py verify --directory output/runtime --exact
 
 - `scripts/content_source.py` 读取本机 `.content-source-path`（Git 忽略的一行绝对路径）绑定的正文源 MD，构建成功后自动同步仓库 `content-source.md` 副本。
 - `scripts/build_content.py` 生成页面、多入口卡片（`ENTRY_ICONS` / `project_entries_script`）与运行资源；`scripts/project_entries.js` 与 `styles/project-entries.css` 维护首页多按钮入口；`styles/shouyulove-v1-1-jieguo.css` 与 `styles/portfolio.css` 维护主站与作品集样式；`scripts/optimize_runtime.py` 应用场景队列、手机纹理和图标遮罩补丁；`scripts/fast_bootstrap.js` 衔接 HTML 与原生视图。
-- 完整内容重建除本仓库文件外，还依赖本机保留的 `output/deployment/shouyulove-content-v1/v0-backup.json` 对应 V0 归档、当前字体源与图集、`music/` 音频、`output/deployment/shouyulove-fast-20261009/mobile-textures/`（Khronos KTX-Software 4.4.2）及 `msdfgen` v1.13。当前本机缺失部分历史字体构建目录时，按 [当前运维状态](docs/operations-current.md) 在已校验运行包副本上增量更新。
+- `build_content.py` 的完整内容重建原先依赖 `output/deployment/` 下的发布记录和 `主站版本归档/` 里的 V0 归档。这两处已分别于 2026-10-24 和 2026-12-03 按用户要求删除，完整重建已无法运行；旧页面的图标、分类名与简介由 `build_home.py --site` 调用 `legacy_pages.py` 在现有运行文件上增量同步。
 
 源码回归测试依赖 Python 3.13 与系统 Cairo（macOS Homebrew 位于 `/opt/homebrew/lib`）：
 
@@ -56,4 +56,4 @@ python3 -m pip install -r requirements-build.txt
 DYLD_LIBRARY_PATH=/opt/homebrew/lib python3 -B -m unittest discover -s tests -v
 ```
 
-浏览器回归脚本包括 `tests/project_navigation.js`（首页与作品集站内导航、返回及前进后退）、`tests/home_shortcut.js`（作品集手机右下角「添加到桌面」及浏览器安装指引）与 `tests/portfolio_scene.js`（作品集三维背景后置加载）。私有访问与点击统计维护见 [后台统计说明](docs/private-statistics.md)，第三方许可保留在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+浏览器回归脚本包括 `tests/project_navigation.js`（首页与作品集站内导航、返回及前进后退）、`tests/home_shortcut.js`（作品集手机右下角「添加到桌面」及浏览器安装指引）与 `tests/portfolio_scene.js`（作品集三维背景后置加载），它们针对旧版首页和作品集编写；新版两页的回归是 `python3 -B -m unittest discover -s tests -p "test_build_home.py"` 加无头浏览器核对。私有访问与点击统计维护见 [后台统计说明](docs/private-statistics.md)，第三方许可保留在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

@@ -17,7 +17,7 @@
    - `publish_astra.py` 内部自动获取 `/run/lock/nginx-deploy.lock`，完成逐文件 SHA-256 校验、发布前状态绑定、备份（`/etc/nginx/backups/`）、切换 `/var/www/shouyulove-home`、`nginx -t` 及平滑重载；调用 `publish_astra.py`（或统计安装器、各子站发布器）时**不要**在外层重复持同一把锁。仅在手工修改共享 Nginx 时由操作者显式持锁。
    - `publish_astra.py` 的路由探针自动携带 `Accept: text/html` 与 `User-Agent: ShouYuLove-QA`，既满足词典会话守卫首页导航初始化条件，又不会污染私有访问统计；还会等待 Nginx 重载后新跳转规则（`deploy/project-redirects.json` 与 `deploy/nginx-home.locations.conf` 须保持同步）就绪，失败自动按发布前状态回滚。
    - `deploy/nginx-home.locations.conf` 仅为主站路由片段，不能直接覆盖整台服务器的共享虚拟主机配置（参考快照见 [阿里云维护配置](aliyun/README.md)）。
-5. **仅更新维护说明时**：提交并推送经过审查的 Markdown 文档（使用隔离克隆副本，保留本机主工作树历史修改），将文档及哈希同步至服务器私有维护目录 `/opt/shouyulove-maintenance/<日期-主题>/`，核对线上运行白名单未变；不重新构建、不切换网站版本、不重启业务服务。
+5. **仅更新维护说明时**：提交并推送经过审查的 Markdown 文档（2026-12-03 起可直接在本机工作树提交，只添加具体文件），将文档及哈希同步至服务器私有维护目录 `/opt/shouyulove-maintenance/<日期-主题>/`，核对线上运行白名单未变；不重新构建、不切换网站版本、不重启业务服务。
 
 ## 近期主站版本演进索引
 

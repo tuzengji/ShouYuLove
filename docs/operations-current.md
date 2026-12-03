@@ -1,5 +1,36 @@
 # 当前运维状态与记录索引
 
+## 2026-12-03 工作区清理（主站部分）
+
+- 按用户要求删除本机 `主站版本归档/`（V0、V1、V1.1 各版本及 0927 至 1001 的历史快照，约 5 GB）。线上运行文件与 GitHub 仓库不受影响；`build_content.py` 的完整重建本来就因 2026-10-24 删除 `output/deployment/` 而无法运行，旧页面继续由 `legacy_pages.py` 增量同步。
+- 本机工作树的 HEAD 从 9 月的 `1a4998a` 移到 `origin/main`（`git reset --mixed`，文件未改动），删去 233 个既未跟踪也不在运行白名单里的旧构建文件（`sites/` 下 201 个旧版本资源、11 个旧样式层、两套旧图标源），从 `origin/main` 补回本机缺失的 `THIRD_PARTY_NOTICES.md`、`LICENSES/` 与 `.gitattributes`，`.gitignore` 恢复为仓库版本。此后可以直接在本机提交，只添加具体文件。
+- `scripts/build_home.py` 检查字形覆盖时打开的字体文件改为用完即关；README 的运行概览更新到 11-27 的版本，`迁移与维护.md` 的心创云盘版本改为 `20261118T013142Z`。没有重新构建或发布网站。
+
+## 2026-12-02 手诺 Signo 改名为手语多林国 Handingo
+
+- 线上地址改为 `https://shouyulove.cn/Handingo/`（`releases/20261202-handingo`，15:47 切换）。当前运行 `/home/xinchuangzu/projects/signo/releases/20261203-pixel`（`current`，2026-12-03 12:15 切换，小动物、徽章和路边花草全部换成自己画的像素画，无数据库改动），上一版 `releases/20261203-mistakes`（`previous`，2026-12-03 11:31 上线，词语本改为错题本、下拉菜单改为页面自绘；新增表 `MistakeNote`，迁移前用户库在线备份为 `shared/before-mistakebook-20261203.db`）；再往前是 `releases/20261202-polish`（2026-12-02 22:42 上线，显示名改为「手语多邻国」并做了一轮打磨，无数据库改动；通行证里 `handingo` 项目的名称同步改为「手语多邻国」）；再往前是 `releases/20261202-avatars`（20:08，头像重画并扩充到 56 个像素小动物）；再往前是 `releases/20261202-juice`（17:39，界面换成积木式风格并加上连对、等级和答题反馈）；再往前是 `releases/20261202-profile`（16:18，新增改昵称、个人签名和像素小猫头像）。用户库 `shared/app.db` 的 `User` 表新增 `bio` 列（Prisma 迁移 `20261202020000_profile_bio`），迁移前的在线备份在 `shared/before-profile-20261202.db`；旧版本不读这一列，回滚只需切回 `previous`。服务器目录、服务名（`signo.service`、`signo-gateway.service`）和端口（19062、19061）不变。
+- 顶层路径经 `shouyulove-route` 调整，共享 Nginx 没有手动改：`shouyulove-route rename signo Handingo`（`proxy 19061`，其他大小写写法 308 归并），再 `shouyulove-route add signo redirect https://shouyulove.cn/Handingo/`（旧地址 302 跳转，保留子路径与查询参数）。
+- 路径前缀由新版本目录里的 `.env.production.local`（只有一行 `NEXT_PUBLIC_BASE_PATH=/Handingo`，不含密钥）覆盖，服务器原有的 `.env`、`.env.local` 没有读取也没有改动；`gateway.cjs` 补回的前缀同步改为 `/Handingo`。
+- 通行证账号库：新增同域项目 `handingo`（名称起初为「手语多林国」，12-02 22:42 改为「手语多邻国」；`same_origin`，无密钥），删除旧登记 `signo`。`shouyulove-auth` 的代码与配置未改。
+- 回滚到改名之前的版本须三步一起做：`shouyulove-route delete signo` 后 `shouyulove-route rename Handingo signo`；`shouyulove-auth-cli client create --id signo --name 手诺 --mode same_origin --public`；把 `current` 指回旧版本并重启两个服务。
+- 仍未加入主站首页与作品集。下面各节是改名之前的记录，名字和地址保持当时的写法。
+
+## 2026-12-02 手诺 Signo 接入手语分社统一通行证
+
+- `https://shouyulove.cn/signo/` 当前运行 `/home/xinchuangzu/projects/signo/releases/20261202-score`（`current`，14:53 切换，联机对战改用计分制），上一版 `releases/20261202-race`（`previous`，14:41 上线，联机对战改为房间制、同步开始）；再往前是 `releases/20261202-clean`（11:59，删去各页多余的说明小字）、 `releases/20261202-home`（11:34，去掉首页的单元目录）和 `releases/20261202-passport`（10:34，接入通行证）。服务单元与端口不变。上线前用用户库的临时副本对该构建做了双人联机对战验收，全部通过，验收环境已拆除。
+- 登录和注册改由统一通行证完成（同域直连）：登录页加载 `/auth/sdk.js` 弹出登录框，手诺后端经本机回环访问 `http://127.0.0.1:8767/api/me?project=signo` 核验会话。共享 Nginx、`shouyulove-auth` 的代码与配置均未改动。
+- 通行证账号库新增一条同域项目登记：`signo`（名称「手诺」，`same_origin`，无密钥），以 `shouyulove-auth` 身份运行 `shouyulove-auth-cli client create` 写入。撤销办法：`shouyulove-auth-cli client remove --id signo`。
+- 手诺用户库 `shared/app.db`：`User` 表新增可空唯一列 `passportId`（Prisma 迁移 `20261202010000_passport_login`）。迁移前的在线备份在 `shared/before-passport-20261202.db`。旧版本不读这一列，回滚到接入通行证之前只需把 `current` 指回 `releases/20261201-redesign` 并重启 `signo.service`、`signo-gateway.service`。
+- 行为变化：手诺原有的用户名密码注册与登录接口已删除；通行证退出或换号后手诺登录态随之失效；手诺的「退出登录」会同时退出通行证。接入时库里仅有的 1 个旧账号保留，可由本人用通行证登录后凭原用户名和密码接回。
+- 验收：公网 1440、390、320 宽度用无头浏览器（`User-Agent: ShouYuLove-QA`）核对首页入口、`/register` 与 `/me` 跳到登录页、通行证登录框可以打开和关闭、已删除的旧接口返回 404，无横向溢出与脚本报错；没有在线上发送短信或登录。登录后的流程在本机用通行证的服务代码加假短信走完（含 HTTPS 正式模式一轮）。
+
+## 2026-12-02 手诺 Signo 界面重构上线（未加入主站）
+
+- `https://shouyulove.cn/signo/` 当前运行 `/home/xinchuangzu/projects/signo/releases/20261201-redesign`（`current`），上一版 `releases/20261201-themes`（`previous`）。服务为 `xinchuangzu` 的用户级 `signo.service`（`19062`）与 `signo-gateway.service`（`19061`），不在 `system-shouyulove.slice` 内，共享 Nginx 未改动。
+- 本次只换界面并修复若干出错后无法继续的问题，接口、数据库结构、`shared/app.db`、环境配置均未改。回滚办法：把 `current` 指回 `releases/20261201-themes`，运行 `systemctl --user -M xinchuangzu@ restart signo.service signo-gateway.service`。
+- 验收：公网 1440、390、320 宽度用无头浏览器（`User-Agent: ShouYuLove-QA`）核对首页、登录、注册、词库、词条、知识竞赛（含完整一轮现场竞赛）、排行与 404 页，无横向溢出、无脚本报错、无失败请求，字体加载成功；未登录访问 `/me` 仍为 307，不存在的词条仍为 404。
+- 按用户要求暂不加入主站首页与作品集。详细记录见 `核心创意/手语多邻国Handingo/REDESIGN-NOTES.md`。
+
 ## 2026-11-27 首页与作品集整体换成二维手绘风页面
 
 按用户要求重新设计并替换主站首页 `/` 与作品集 `/portfolio/`，从 Astra/WebGL 三维运行时换成各一个 HTML 文件的轻量页面。
