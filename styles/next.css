@@ -126,6 +126,17 @@ a.tile:active .tile-art { transform: scale(.94); }
 .js .rise { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--glide), transform .8s var(--glide); }
 .js .rise.is-in { opacity: 1; transform: none; }
 
+/* 页脚合规声明与工信部备案号 */
+.foot { margin-top: 44px; padding-block: 22px calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.75; letter-spacing: .04em; color: var(--ink-3); }
+.foot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; letter-spacing: .12em; }
+.foot-icp { text-decoration: underline 1px var(--sage); text-underline-offset: .35em; white-space: nowrap; transition: text-decoration-color .25s, color .25s; }
+@media (hover: hover) and (pointer: fine) { .foot-icp:hover { color: var(--ink); text-decoration-color: var(--heart); } }
+.foot-note { margin-top: 8px; max-width: 56em; font-size: 12px; line-height: 1.75; letter-spacing: .02em; color: var(--ink-3); }
+.foot-note + .foot-note { margin-top: 4px; }
+.foot--portfolio { margin-top: 0; padding-block: 0; border-top: 0; text-align: center; }
+.foot--portfolio .foot-meta { justify-content: center; }
+.foot--portfolio .foot-note { margin-inline: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

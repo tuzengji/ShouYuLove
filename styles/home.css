@@ -100,7 +100,6 @@
 .finale nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .mast a, .finale nav a { text-decoration: underline 1px var(--sage); text-underline-offset: .5em; transition: text-decoration-color .25s; }
 @media (hover: hover) and (pointer: fine) { .mast a:hover, .finale nav a:hover { text-decoration-color: var(--heart); } }
-.foot { margin-top: 44px; padding-block: 22px calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); font-size: 13.5px; letter-spacing: .14em; color: var(--ink-3); }
 @media (min-width: 900px) {
   .finale-inner { display: grid; grid-template-columns: min(44vw, 580px) minmax(0, 1fr); align-items: end; gap: 6vw; }
   .hand--take { width: 100%; }

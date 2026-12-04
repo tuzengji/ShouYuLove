@@ -61,7 +61,7 @@
 @media (min-width: 700px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1040px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); --icon: 84px; --title: 20px; } }
 .portfolio-thanks { margin-top: clamp(24px, 4vw, 56px); padding-top: 26px; border-top: 1px solid var(--hair); text-align: center; color: var(--ink-3); }
-.portfolio-thanks small { font-size: 13.5px; line-height: 1.8; letter-spacing: .1em; }
+.portfolio-thanks small { display: block; margin-bottom: 14px; font-size: 13.5px; line-height: 1.8; letter-spacing: .1em; }
 
 /* 「添加到桌面」沿用原有结构与脚本，只换成新的配色 */
 .portfolio-page #syl-home-shortcut { bottom: calc(20px + env(safe-area-inset-bottom)); color: var(--ink); font-family: var(--font-body); }

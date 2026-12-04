@@ -110,6 +110,13 @@ class NextPagesTest(unittest.TestCase):
         self.assertTrue(used <= defined, used - defined)
         self.assertEqual(defined, used)
 
+    def test_pages_include_icp_and_compliance_notice(self):
+        for document in (self.home, self.portfolio):
+            self.assertIn(build_home.ICP_RECORD, document)
+            self.assertIn(build_home.ICP_URL, document)
+            self.assertIn("非北京大学官方网站", document)
+            self.assertIn("tuzengji", document)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -69,7 +69,21 @@ ICON_SETS = {
     "shouyu-shitingshuo": "20261127-shouyu-shitingshuo",
 }
 ICON_SIZE = 320
+ICP_RECORD = "京ICP备2026010742号-3"
+ICP_URL = "https://beian.miit.gov.cn/"
+COMPLIANCE_LINES = (
+    "本站为学生个人维护的公益手语学习与社团项目展示网站，非北京大学官方网站，与校方无隶属关系。",
+    "站内展示及索引的图文、词典与音视频素材版权归原权利人或创作者所有，仅用于公益学习与交流；如权利人认为内容涉侵权或需下架，请联系微信 tuzengji 处理。",
+)
 escape = html.escape
+
+
+def compliance_block(identity, *, extra_class=""):
+    cls = f"foot {extra_class}".strip()
+    notes = "".join(f'<p class="foot-note">{escape(line)}</p>' for line in COMPLIANCE_LINES)
+    return (f'<div class="{cls}"><p class="foot-meta"><span>{escape(identity.removeprefix("我们是"))}</span>'
+            f'<a class="foot-icp" href="{ICP_URL}" target="_blank" rel="noopener noreferrer">{ICP_RECORD}</a></p>'
+            f'{notes}</div>')
 
 
 def shared_build():
@@ -241,7 +255,7 @@ def home_page(content, constants):
                      for index, item in enumerate(content["boundaries"]))
     members = "".join(f'<li class="rise" style="--i:{index}">{escape(member)}</li>' for index, member in enumerate(content["members"]))
     return "".join([
-        head("以手予爱 ShouYuLove", content["identity"], "https://shouyulove.cn/", constants, ["next.css", "home.css"]),
+        head("以手予爱 ShouYuLove", content["identity"] + "（个人维护的公益手语学习与社团项目展示网站，非北京大学官方网站）", "https://shouyulove.cn/", constants, ["next.css", "home.css"]),
         '<body id="top">', sketch.drawings(brand_paths()),
         '<section class="hero"><header class="mast wrap"><span>心创组</span>',
         f'<a href="/portfolio/">{escape(content["portfolio"]["title"])}</a></header>',
@@ -259,7 +273,7 @@ def home_page(content, constants):
         '<footer class="finale"><div class="finale-inner">', hand("take", "heart-to"),
         f'<div class="wrap finale-copy"><p class="word">{name}</p>',
         f'<nav><a href="/portfolio/">{escape(content["portfolio"]["title"])}</a><a href="#top">回到顶部</a></nav></div></div>',
-        f'<p class="wrap foot">{escape(content["identity"].removeprefix("我们是"))}</p></footer>',
+        compliance_block(content["identity"], extra_class="wrap"), '</footer>',
         '<svg id="route" aria-hidden="true"><defs><clipPath id="route-walked"><rect x="0" y="0" width="0" height="0"/></clipPath></defs>',
         '<path class="route-ahead"/><path class="route-done" clip-path="url(#route-walked)"/></svg>',
         f'<div id="heart" aria-hidden="true"><div class="heart-in"><div class="heart-art">{sketch.heart_svg(rays=True)}</div></div></div>',
@@ -289,9 +303,10 @@ def portfolio_page(content, constants):
             f'<span class="head-count latin" aria-hidden="true">{len(projects)}</span></div></header>'
             f'<ul class="tiles">{tiles}</ul></div></section>')
     shortcut = (ROOT / "styles/shouyulove-v1-1-jieguo.css").read_text(encoding="utf-8").split("/* Keep the works shortcut", 1)[1]
-    thanks = f'<footer class="portfolio-thanks wrap"><small>{escape(labels["thanks"])}</small></footer>' if labels["thanks"] else ""
+    thanks_copy = f'<small>{escape(labels["thanks"])}</small>' if labels["thanks"] else ""
+    thanks = f'<footer class="portfolio-thanks wrap">{thanks_copy}{compliance_block(content["identity"], extra_class="foot--portfolio")}</footer>'
     return "".join([
-        head(labels["title"] + " · 以手予爱 ShouYuLove", content["identity"], "https://shouyulove.cn/portfolio/", constants,
+        head(labels["title"] + " · 以手予爱 ShouYuLove", content["identity"] + "（个人维护的公益手语学习与社团项目展示网站，非北京大学官方网站）", "https://shouyulove.cn/portfolio/", constants,
              ["next.css"], "\n/* Keep the works shortcut" + shortcut + (ROOT / "styles/works.css").read_text(encoding="utf-8")),
         '<body class="portfolio-page">', sketch.drawings(brand_paths()),
         '<header class="portfolio-header wrap"><div class="portfolio-bar">',
