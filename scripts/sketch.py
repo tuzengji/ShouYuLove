@@ -187,55 +187,54 @@ def loop(rng):
 
 
 # The two shapes a work's tile takes: icon beside the text, and icon above it (the homepage on wide screens).
-SCRAPS = {"wide": (360.0, 156.0), "tall": (270.0, 288.0)}
+# For each: the box, how wide the highlighter is, and how far it moves down between strokes.
+MARKERS = {"wide": (360.0, 156.0, 54.0, 17.0), "tall": (270.0, 288.0, 58.0, 25.0)}
 
 
-def scrap(rng, width, height, margin=7.0, tilt=0.0, corners=(2.9, 4.3)):
-    """A scrap of paper cut out by hand: close to a rectangle, but no edge is straight and no two corners alike."""
-    phase = [rng.uniform(0, math.tau) for _ in range(4)]
-    power = [rng.uniform(*corners) for _ in range(4)]  # each corner is rounded off differently
-    points = []
-    for i in range(96):
-        angle = math.tau * i / 96
-        cos, sin = math.cos(angle), math.sin(angle)
-        # Blend the corner roundness around the turn so the outline stays smooth.
-        turn = angle / (math.tau / 4)
-        a, b = power[int(turn) % 4], power[(int(turn) + 1) % 4]
-        mix = turn - int(turn)
-        n = a + (b - a) * (3 * mix * mix - 2 * mix ** 3)
-        reach = (abs(cos) ** n + abs(sin) ** n) ** (-1 / n)
-        reach *= 1 + .022 * math.sin(angle * 2 + phase[0]) + .016 * math.sin(angle * 3 + phase[1]) \
-            + .011 * math.sin(angle * 5 + phase[2]) + .006 * math.sin(angle * 9 + phase[3])
-        x, y = reach * cos, reach * sin
-        points.append((x, y + tilt * x))
-    low_x, high_x = min(x for x, _ in points), max(x for x, _ in points)
-    low_y, high_y = min(y for _, y in points), max(y for _, y in points)
-    return [(margin + (x - low_x) / (high_x - low_x) * (width - 2 * margin),
-             margin + (y - low_y) / (high_y - low_y) * (height - 2 * margin)) for x, y in points]
+def marker(rng, width, height, pen, step, margin=4.0):
+    """The path of a highlighter rubbed across a patch the way a hand does it: a stroke to the right,
+    back down to the left, and again, never ending at quite the same place; the last stroke stops short."""
+    left, right = margin + pen / 2, width - margin - pen / 2
+    top, bottom = margin + pen / 2, height - margin - pen / 2
+    rows = max(2, round((bottom - top) / step))
+    step = (bottom - top) / rows
+    points = [(left + rng.uniform(0, 5), top + rng.uniform(-1, 1))]
+    for row in range(rows + 1):
+        y = top + row * step
+        last = row == rows
+        reach = right - rng.uniform(0, 6) if not last else left + (right - left) * rng.uniform(.6, .72)
+        points.append((reach, y - rng.uniform(1.5, 4.5) * (0 if last else 1)))  # each stroke climbs a little as it goes
+        if not last:
+            points.append((left + rng.uniform(0, 7), y + step + rng.uniform(-1.5, 1.5)))
+    d = "M" + number(points[0][0]) + " " + number(points[0][1])
+    for a, b in zip(points, points[1:]):
+        sag = rng.uniform(-2.2, 2.2)
+        d += f"Q{number((a[0] + b[0]) / 2)} {number((a[1] + b[1]) / 2 + sag)} {number(b[0])} {number(b[1])}"
+    return d
 
 
-def scrap_svg():
-    """Laid under the one work that is pinned first: a pale paper scrap resting on a second colour printed out of
-    register, which shows along the lower right edge with its pencil strokes, and two small stars as around the heart.
-    Nothing is drawn where the text sits. Its own seed, so the other drawings stay put."""
+SLIP = 6.0  # how far out of register the second colour is printed, down and to the right
+
+
+def marker_svg():
+    """Laid under the one work that is pinned first: a patch rubbed in with a highlighter, the same strokes printed
+    once more in a second colour slightly out of register (as the work icons are), and three short rays off its
+    upper right corner, as around the heart. CSS draws the strokes in when the work comes into view.
+    Its own seed, so the other drawings stay put."""
     rng = random.Random(20261211)
-    cuts = []
-    for name, (width, height) in SCRAPS.items():
-        slip = (6.5, 7.0)
-        # A wide scrap keeps squarer corners, or its long edges would curve in over the text.
-        corners = (4.4, 6.2) if width > height else (3.0, 4.4)
-        front = scrap(rng, width, height, tilt=-.01, corners=corners)
-        # The second colour is the same cut printed a little down and to the right, never quite in register.
-        phase = [rng.uniform(0, math.tau) for _ in range(2)]
-        under = [(x + slip[0] + 1.6 * math.sin(i / 7.0 + phase[0]), y + slip[1] + 1.4 * math.sin(i / 5.0 + phase[1]))
-                 for i, (x, y) in enumerate(front)]
-        cuts.append(
-            f'<svg class="scrap scrap--{name}" viewBox="0 0 {number(width)} {number(height)}" preserveAspectRatio="none">'
-            f'<path class="scrap-under" d="{smooth(under)}"/><path class="scrap-pencil" d="{hatch(under, rng, -34, 6.4, 1.5)}"/>'
-            f'<path class="scrap-paper" d="{smooth(front)}"/></svg>')
-    stars = (f'<svg class="scrap-stars" viewBox="0 0 44 40"><path d="{smooth(star(15, 21, 12.5, 4.2))}"/>'
-             f'<path d="{smooth(star(35, 9, 6.5, 2.2))}"/></svg>')
-    return '<span class="tile-scrap" aria-hidden="true">' + "".join(cuts) + stars + '</span>'
+    cuts = ""
+    for name, (width, height, pen, step) in MARKERS.items():
+        d = marker(rng, width - SLIP, height - SLIP, pen, step)
+        stroke = f'pathLength="1" stroke-width="{number(pen)}" d="{d}"'
+        cuts += (f'<svg class="scrap scrap--{name}" viewBox="0 0 {number(width)} {number(height)}" preserveAspectRatio="none">'
+                 f'<path class="scrap-rim" transform="translate({number(SLIP)} {number(SLIP)})" {stroke}/>'
+                 f'<path class="scrap-ink" {stroke}/></svg>')
+    ray = lambda degrees, near, far: [(6 + r * math.cos(math.radians(degrees)), 30 + r * math.sin(math.radians(degrees)))
+                                      for r in (near, (near + far) / 2, far)]
+    rays = "".join(f'<path d="{brush(ray(a, near, far), rng, 1.5, .3, taper=4, spacing=1.2)}"/>'
+                   for a, near, far in ((-78, 9, 21), (-45, 10, 25), (-12, 9, 21)))
+    return ('<span class="tile-scrap" aria-hidden="true">' + cuts
+            + f'<svg class="scrap-rays" viewBox="0 0 36 36">{rays}</svg></span>')
 
 
 def drawings(paths):

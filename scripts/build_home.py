@@ -43,8 +43,9 @@ BUILD_CONTENT = ROOT / "scripts/build_content.py"
 SHARED = "sites/immersive-g-com-955afd14/shared"
 ASSETS = ROOT / SHARED / "assets"
 HOME_ORDER = ["核心创意", "手语游戏", "心创组", "其他作品"]
-# 单独垫一块底的作品：用户要求把「手语游戏」里的游戏手册（指间趣游）置顶并换个浅底色，首页和作品集同步，
-# 底不要规则的形状（2026-12-11）。置顶靠原稿里把它排在该分类第一位；这里只管那块手剪纸片（sketch.scrap_svg）。
+# 单独垫一块底的作品：用户要求把「手语游戏」里的游戏手册（指间趣游）置顶并换个底色，首页和作品集同步；
+# 底不要规则的形状、不要绿色、要开朗明亮（2026-12-11）。置顶靠原稿里把它排在该分类第一位；
+# 这里只管那块荧光笔涂出的暖黄色（sketch.marker_svg）。
 FEATURED = {"signplay"}
 SLUGS = {"核心创意": "core", "手语游戏": "games", "心创组": "internal", "其他作品": "secondary"}
 MEMBERS_TITLE = "心创组第一届成员"
@@ -178,7 +179,7 @@ def icon_art(project_id):
 
 
 def tile(project, constants, *, order=0, credit=True, tracked=False, featured=False):
-    """One work. With `tracked`, links carry the portfolio's click-tracking hooks; `featured` lays a hand-cut paper scrap under it."""
+    """One work. With `tracked`, links carry the portfolio's click-tracking hooks; `featured` rubs a highlighter patch in under it."""
     icon = (f'<span class="tile-art">'
             f'<img class="tile-icon" src="/{icon_art(project["id"])[0]}" alt="" width="{ICON_SIZE}" height="{ICON_SIZE}" '
             f'loading="lazy" decoding="async"/>{sketch.pen_svg()}</span>')
@@ -187,7 +188,7 @@ def tile(project, constants, *, order=0, credit=True, tracked=False, featured=Fa
     hook = f' data-project="{project["id"]}"' if tracked else ""
     style = f'style="--i:{order}"'
     feature = " tile--featured" if featured else ""
-    scrap = sketch.scrap_svg() if featured else ""
+    scrap = sketch.marker_svg() if featured else ""
     opens = 'target="_blank" rel="noopener noreferrer"'
     if project["entries"]:
         # Several entries: the tile is a group and each entry is its own button.
