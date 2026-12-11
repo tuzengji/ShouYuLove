@@ -80,6 +80,13 @@ ShouYuLove
 
 围绕手语学习与社团活动，提供互动小游戏和共享素材库，让练习与交流更有趣。
 
+#### 指间趣游 SignPlay
+
+手语小游戏手册，按场景和难度查玩法和资料。
+
+地址：[进入指间趣游](https://shouyulove.cn/signplay/)
+设计者：伍家阳
+
 #### 骷髅牌
 
 多人联机手语牌桌，用玫瑰和骷髅试探并放技能。
@@ -100,13 +107,6 @@ ShouYuLove
 
 地址：[进入奶家麻将](https://shouyulove.cn/NaiMahjong/)
 设计者：王宁静
-
-#### 指间趣游 SignPlay
-
-手语小游戏手册，按场景和难度查玩法和资料。
-
-地址：[进入指间趣游](https://shouyulove.cn/signplay/)
-设计者：伍家阳
 
 #### 飞手传书
 

@@ -75,6 +75,11 @@
   .tiles .tile-art { margin-bottom: 20px; }
 }
 
+/* 置顶的游戏手册（指间趣游）垫一张浅色卡片，和其他作品区分开；卡片往四周外扩，图标和文字仍与同排对齐 */
+.tile--featured { --card-y: 12px; --card-x: 10px; margin: calc(var(--card-y) * -1) calc(var(--card-x) * -1); padding: var(--card-y) var(--card-x); background: #e3ecdf; }
+@media (min-width: 700px) { .tile--featured { --card-y: 12px; --card-x: 16px; } }
+@media (min-width: 1000px) { .tile--featured { --card-y: 18px; --card-x: 18px; } }
+
 /* 边界 */
 .bounds { padding-block: clamp(64px, 9vw, 120px); }
 .bounds h2, .members h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.3; letter-spacing: .1em; }
