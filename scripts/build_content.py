@@ -62,7 +62,7 @@ def parse_content(text=None):
                    "骷髅牌": "skull", "指间趣游 SignPlay": "signplay", "飞手传书": "flyinghands",
                    "传情会意-手语版": "chuanqinghuiyi", "炸飞机": "bombplane", "水果炸弹": "fruitbomb",
                    "巴巴爸爸": "barbapapa", "行动代号": "codenames", "雪豹凶杀案": "snowleopard",
-                   "完美一餐和几个菜啊": "perfectmenu", "奶家麻将": "naimahjong",
+                   "完美一餐 & 几个菜啊": "perfectmenu", "奶家麻将": "naimahjong",
                    "2026 手语文化节": "2026-sign-language-cultural-festival",
                    "2026 手语分社骨干年终总结": "2026-year-end-summary",
                    "去哪自习": "quna-study", "拼好课": "pinhaoke", "北大知道 PKU Know": "beida-zhidao",
