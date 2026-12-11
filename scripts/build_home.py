@@ -43,9 +43,9 @@ BUILD_CONTENT = ROOT / "scripts/build_content.py"
 SHARED = "sites/immersive-g-com-955afd14/shared"
 ASSETS = ROOT / SHARED / "assets"
 HOME_ORDER = ["核心创意", "手语游戏", "心创组", "其他作品"]
-# 首页上单独换一种底色的作品：用户要求把「手语游戏」里的游戏手册（指间趣游）置顶并换个底色（2026-12-11）。
-# 置顶靠原稿里把它排在该分类第一位；这里只管底色，作品集不受影响。
-HOME_FEATURED = {"signplay"}
+# 单独垫一块底的作品：用户要求把「手语游戏」里的游戏手册（指间趣游）置顶并换个浅底色，首页和作品集同步，
+# 底不要规则的形状（2026-12-11）。置顶靠原稿里把它排在该分类第一位；这里只管那块手剪纸片（sketch.scrap_svg）。
+FEATURED = {"signplay"}
 SLUGS = {"核心创意": "core", "手语游戏": "games", "心创组": "internal", "其他作品": "secondary"}
 MEMBERS_TITLE = "心创组第一届成员"
 BRAND_MARK = ROOT / "project-logos/20261012-主站-把爱递给你/shouyulove.svg"
@@ -178,7 +178,7 @@ def icon_art(project_id):
 
 
 def tile(project, constants, *, order=0, credit=True, tracked=False, featured=False):
-    """One work. With `tracked`, links carry the portfolio's click-tracking hooks; `featured` gives it its own card colour."""
+    """One work. With `tracked`, links carry the portfolio's click-tracking hooks; `featured` lays a hand-cut paper scrap under it."""
     icon = (f'<span class="tile-art">'
             f'<img class="tile-icon" src="/{icon_art(project["id"])[0]}" alt="" width="{ICON_SIZE}" height="{ICON_SIZE}" '
             f'loading="lazy" decoding="async"/>{sketch.pen_svg()}</span>')
@@ -187,6 +187,7 @@ def tile(project, constants, *, order=0, credit=True, tracked=False, featured=Fa
     hook = f' data-project="{project["id"]}"' if tracked else ""
     style = f'style="--i:{order}"'
     feature = " tile--featured" if featured else ""
+    scrap = sketch.scrap_svg() if featured else ""
     opens = 'target="_blank" rel="noopener noreferrer"'
     if project["entries"]:
         # Several entries: the tile is a group and each entry is its own button.
@@ -195,9 +196,9 @@ def tile(project, constants, *, order=0, credit=True, tracked=False, featured=Fa
             f'{entry_icon(project["id"], entry["label"], constants["ENTRY_ICONS"])}<span>{escape(entry["label"])}</span></a>'
             for entry in project["entries"])
         return (f'<li><div class="tile pop{" portfolio-card" if tracked else ""}{feature}" {style} role="group" '
-                f'aria-labelledby="work-{project["id"]}">{icon}<div>{title}<div class="entries">{buttons}</div>{by}</div></div></li>')
+                f'aria-labelledby="work-{project["id"]}">{scrap}{icon}<div>{title}<div class="entries">{buttons}</div>{by}</div></div></li>')
     return (f'<li><a class="tile pop{" portfolio-link" if tracked else ""}{feature}" {style}{hook} '
-            f'href="{escape(project["url"], quote=True)}" {opens}>{icon}<div>{title}'
+            f'href="{escape(project["url"], quote=True)}" {opens}>{scrap}{icon}<div>{title}'
             f'<p class="tile-desc">{escape(project["description"])}</p>{by}</div></a></li>')
 
 
@@ -236,7 +237,7 @@ def home_works(content, constants):
 
     # Every icon is the same size on both pages; a category only chooses how many columns it fills.
     def block(category, columns):
-        tiles = "".join(tile(project, constants, order=index % columns, featured=project["id"] in HOME_FEATURED) for index, project in
+        tiles = "".join(tile(project, constants, order=index % columns, featured=project["id"] in FEATURED) for index, project in
                         enumerate(p for p in content["projects"] if p["category"] == category))
         count = sum(project["category"] == category for project in content["projects"])
         return (f'<header class="works-head rise"><div class="head-row">{heading(category, HOME_ORDER.index(category))}'
@@ -296,7 +297,7 @@ def portfolio_page(content, constants):
     sections = []
     for number, (category, projects) in enumerate(groups):
         slug = SLUGS[category]
-        tiles = "".join(tile(project, constants, order=index % 3, tracked=True,
+        tiles = "".join(tile(project, constants, order=index % 3, tracked=True, featured=project["id"] in FEATURED,
                              credit=category != "其他作品" or labels["show_other_designers"] or project["show_portfolio_credit"])
                         for index, project in enumerate(projects))
         title = heading(category, number, extra=f' id="portfolio-{slug}-title"')

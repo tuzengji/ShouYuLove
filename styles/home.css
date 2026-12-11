@@ -73,12 +73,10 @@
   .tiles--c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tiles .tile { display: block; }
   .tiles .tile-art { margin-bottom: 20px; }
+  /* 图标在上时，置顶作品换用竖向那块纸片 */
+  .scrap--wide { display: none; }
+  .scrap--tall { display: block; }
 }
-
-/* 置顶的游戏手册（指间趣游）垫一张浅色卡片，和其他作品区分开；卡片往四周外扩，图标和文字仍与同排对齐 */
-.tile--featured { --card-y: 12px; --card-x: 10px; margin: calc(var(--card-y) * -1) calc(var(--card-x) * -1); padding: var(--card-y) var(--card-x); background: #e3ecdf; }
-@media (min-width: 700px) { .tile--featured { --card-y: 12px; --card-x: 16px; } }
-@media (min-width: 1000px) { .tile--featured { --card-y: 18px; --card-x: 18px; } }
 
 /* 边界 */
 .bounds { padding-block: clamp(64px, 9vw, 120px); }

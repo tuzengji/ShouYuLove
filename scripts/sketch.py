@@ -186,6 +186,58 @@ def loop(rng):
     return smooth(points, closed=False)
 
 
+# The two shapes a work's tile takes: icon beside the text, and icon above it (the homepage on wide screens).
+SCRAPS = {"wide": (360.0, 156.0), "tall": (270.0, 288.0)}
+
+
+def scrap(rng, width, height, margin=7.0, tilt=0.0, corners=(2.9, 4.3)):
+    """A scrap of paper cut out by hand: close to a rectangle, but no edge is straight and no two corners alike."""
+    phase = [rng.uniform(0, math.tau) for _ in range(4)]
+    power = [rng.uniform(*corners) for _ in range(4)]  # each corner is rounded off differently
+    points = []
+    for i in range(96):
+        angle = math.tau * i / 96
+        cos, sin = math.cos(angle), math.sin(angle)
+        # Blend the corner roundness around the turn so the outline stays smooth.
+        turn = angle / (math.tau / 4)
+        a, b = power[int(turn) % 4], power[(int(turn) + 1) % 4]
+        mix = turn - int(turn)
+        n = a + (b - a) * (3 * mix * mix - 2 * mix ** 3)
+        reach = (abs(cos) ** n + abs(sin) ** n) ** (-1 / n)
+        reach *= 1 + .022 * math.sin(angle * 2 + phase[0]) + .016 * math.sin(angle * 3 + phase[1]) \
+            + .011 * math.sin(angle * 5 + phase[2]) + .006 * math.sin(angle * 9 + phase[3])
+        x, y = reach * cos, reach * sin
+        points.append((x, y + tilt * x))
+    low_x, high_x = min(x for x, _ in points), max(x for x, _ in points)
+    low_y, high_y = min(y for _, y in points), max(y for _, y in points)
+    return [(margin + (x - low_x) / (high_x - low_x) * (width - 2 * margin),
+             margin + (y - low_y) / (high_y - low_y) * (height - 2 * margin)) for x, y in points]
+
+
+def scrap_svg():
+    """Laid under the one work that is pinned first: a pale paper scrap resting on a second colour printed out of
+    register, which shows along the lower right edge with its pencil strokes, and two small stars as around the heart.
+    Nothing is drawn where the text sits. Its own seed, so the other drawings stay put."""
+    rng = random.Random(20261211)
+    cuts = []
+    for name, (width, height) in SCRAPS.items():
+        slip = (6.5, 7.0)
+        # A wide scrap keeps squarer corners, or its long edges would curve in over the text.
+        corners = (4.4, 6.2) if width > height else (3.0, 4.4)
+        front = scrap(rng, width, height, tilt=-.01, corners=corners)
+        # The second colour is the same cut printed a little down and to the right, never quite in register.
+        phase = [rng.uniform(0, math.tau) for _ in range(2)]
+        under = [(x + slip[0] + 1.6 * math.sin(i / 7.0 + phase[0]), y + slip[1] + 1.4 * math.sin(i / 5.0 + phase[1]))
+                 for i, (x, y) in enumerate(front)]
+        cuts.append(
+            f'<svg class="scrap scrap--{name}" viewBox="0 0 {number(width)} {number(height)}" preserveAspectRatio="none">'
+            f'<path class="scrap-under" d="{smooth(under)}"/><path class="scrap-pencil" d="{hatch(under, rng, -34, 6.4, 1.5)}"/>'
+            f'<path class="scrap-paper" d="{smooth(front)}"/></svg>')
+    stars = (f'<svg class="scrap-stars" viewBox="0 0 44 40"><path d="{smooth(star(15, 21, 12.5, 4.2))}"/>'
+             f'<path d="{smooth(star(35, 9, 6.5, 2.2))}"/></svg>')
+    return '<span class="tile-scrap" aria-hidden="true">' + "".join(cuts) + stars + '</span>'
+
+
 def drawings(paths):
     """SVG definitions shared by both pages: static pencil fills plus FRAMES line variants of each drawing."""
     heart, hand, cuff, thumb = (flatten(paths[name]) for name in ("heart", "hand", "cuff", "thumb"))
