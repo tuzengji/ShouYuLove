@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">思贤牌 · 扇形展开的三张手语牌</title>
+  <g stroke="#4b5d54" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 最后一张：灰绿，向左倾 -->
+    <rect x="44" y="62" width="104" height="146" rx="16" transform="rotate(-18 96 135)" fill="#aec2b1"/>
+    <!-- 中间一张：天蓝，向右倾 -->
+    <rect x="112" y="58" width="104" height="146" rx="16" transform="rotate(14 164 131)" fill="#a9c7e3"/>
+    <!-- 最前一张：暖米色，正立 -->
+    <rect x="74" y="78" width="108" height="152" rx="16" fill="#f3e6d2"/>
+    <!-- 牌面上张开的一只手（豆沙粉），手指之间三道短线 -->
+    <path d="M108 210 C102 194 100 178 100 162 L100 130 Q100 121 107 121 Q114 121 114 130 L114 114 Q114 105 121 105 Q128 105 128 114 L128 108 Q128 99 135 99 Q142 99 142 108 L142 116 Q142 107 149 107 Q156 107 156 116 L156 158 L165 145 Q171 137 177 141 Q182 146 177 154 L161 186 Q152 204 136 210 Z" fill="#e8b4b0" stroke-width="9"/>
+    <path d="M114 130 L114 148 M128 114 L128 146 M142 116 L142 146" fill="none" stroke-width="6"/>
+    <!-- 右上角抽中时的金色闪光 -->
+    <path d="M212 18 Q215 37 234 40 Q215 43 212 62 Q209 43 190 40 Q209 37 212 18 Z" fill="#e7c589" stroke-width="8"/>
+  </g>
+</svg>

@@ -102,6 +102,8 @@ def refresh(content, masters, routes, files):
     written = [write(address, data) for address, data in brand().values()]
     squares = {}
     for project in content["projects"]:
+        if f"/projects/{project['id']}/" not in routes:  # no old detail page to show it
+            continue
         data = square(masters[project["id"]])
         squares[project["id"]] = write(named(f"shouyulove/{project['id']}-square", data, "png"), data)
     written += squares.values()
@@ -117,7 +119,9 @@ def refresh(content, masters, routes, files):
     # What the old pages say about each work, and what the source says now.
     changes = {}
     for project in content["projects"]:
-        page = bridge["projects/" + project["id"]]
+        page = bridge.get("projects/" + project["id"])
+        if page is None:  # works added after the old runtime was frozen have no /projects/<id>/ page
+            continue
         changes[page["projectType"]] = project["category"]
         said = next(block["text2"] for block in page["blocks"] if block.get("type") == "text").split("\n", 1)[0]
         changes[said] = project["description"]

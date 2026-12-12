@@ -58,12 +58,12 @@
       "sha256": "ed9b3c46da055899b6ef63f4b254afed14eac12020b577754fce8e71a365eed6"
     },
     "index.html": {
-      "bytes": 188375,
-      "sha256": "4f3bcd440508d5a527b5bb48ce9d4ce22bd36c70c810868b41aaa84539377b8a"
+      "bytes": 189155,
+      "sha256": "a7a66a5554130e8e8d0f3441419920cb61eed697545f339cf443c3f1028a3449"
     },
     "portfolio/index.html": {
-      "bytes": 148680,
-      "sha256": "5a246273d084dbf4eee9710cfc5bf2a102a5d5ef57f67c7d24ce20d5c0f1cb13"
+      "bytes": 149501,
+      "sha256": "a38709ff54575b556df7ca9ed325becc6b4841fd8661572f9e132bd8e65ea515"
     },
     "portfolio/projects.json": {
       "bytes": 958,
@@ -2517,6 +2517,10 @@
       "bytes": 16450,
       "sha256": "dafeb4ef69009428445561e4c7dc2b5e7c637927207edb00f46cccaa90ab2d94"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/next-icon-sixiancard.5c5167e309.webp": {
+      "bytes": 38788,
+      "sha256": "5c5167e309d08050a2c4cd8b6ac412c3787aada0fb75b4e81b6a7d49f94a9d4e"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/next-icon-skull.2822591426.webp": {
       "bytes": 15918,
       "sha256": "28225914262da02eb24998ebd16893002b92ef87ef24791a69f7adf67c2dc76f"
@@ -2605,6 +2609,10 @@
       "bytes": 88392,
       "sha256": "4622acaeecc6508775bf1f29846f2c1ec58ef5cbd3ff0317d3d5ef4538f731cb"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/next-sylsans.fde01c08d7.woff2": {
+      "bytes": 97744,
+      "sha256": "7a578a39af8ba653ac40bd798cc7bfcc4f3435bc88d45eba5e6d859fed997068"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.0241c7c0f4.woff2": {
       "bytes": 119344,
       "sha256": "7327658bfb6d11fda41d2cbaa7160821d429c43d8929965c5d749c31d48aa332"
@@ -2612,6 +2620,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.0a7c7444aa.woff2": {
       "bytes": 122856,
       "sha256": "4ddd5d67018d65577e88fd9323d8c893e75fd21cefffa3b5aab9a93a238b9beb"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.1df1cb0401.woff2": {
+      "bytes": 130432,
+      "sha256": "69e1346bd51440bb67929ad92a7c74be1835b473ad29a6b2823d5c51aee074b6"
     },
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.2d4d4ccefa.woff2": {
       "bytes": 129588,
@@ -5218,5 +5230,5 @@
       "sha256": "0f630e02a24d889473bceb913c29834387871ddfae5aa24220937ba1cce02aab"
     }
   },
-  "bytes": 217483621
+  "bytes": 217752186
 }

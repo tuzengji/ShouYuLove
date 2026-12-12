@@ -101,7 +101,7 @@ class LoaderBatchTests(unittest.TestCase):
     def test_project_ids_survive_insertions_and_reordering(self):
         text = (SOURCE.parents[1] / "content-source.md").read_text()
         projects = self.builder.parse_content(text)["projects"]
-        self.assertEqual(len(projects), 25)
+        self.assertEqual(len(projects), 26)
         by_id = {p["id"]: p for p in projects}
         core_ids = [p["id"] for p in projects if p["category"] == "核心创意"]
         self.assertEqual(len(core_ids), 7)
@@ -113,9 +113,10 @@ class LoaderBatchTests(unittest.TestCase):
         self.assertEqual(by_id["shouyu-shitingshuo"]["designers"], "李昌昊")
         self.assertEqual(by_id["shouyu-shitingshuo"]["category"], "核心创意")
         games_ids = [p["id"] for p in projects if p["category"] == "手语游戏"]
-        self.assertEqual(games_ids[0], "skull")
-        self.assertEqual(games_ids[1], "perfectmenu")
-        self.assertEqual(games_ids[2], "naimahjong")
+        self.assertEqual(games_ids[:5], ["signplay", "skull", "perfectmenu", "sixiancard", "naimahjong"])
+        self.assertEqual(by_id["perfectmenu"]["title"], "完美一餐 & 几个菜啊")
+        self.assertEqual(by_id["sixiancard"]["url"], "https://shouyulove.cn/sixiancard/")
+        self.assertEqual(by_id["sixiancard"]["designers"], "黄雨琦")
         self.assertEqual(by_id["skull"]["url"], "https://shouyulove.cn/skull/")
         self.assertEqual(by_id["skull"]["designers"], "黄庭逸")
         self.assertEqual(by_id["skull"]["category"], "手语游戏")

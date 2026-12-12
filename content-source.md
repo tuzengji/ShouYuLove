@@ -101,6 +101,13 @@ ShouYuLove
 地址：[进入完美一餐](https://shouyulove.cn/perfectmenu/)
 设计者：黄雨琦
 
+#### 思贤牌
+
+轮流抽牌换进三个牌位，照牌面要求打手语。
+
+地址：[进入思贤牌](https://shouyulove.cn/sixiancard/)
+设计者：黄雨琦
+
 #### 奶家麻将
 
 玩奶麻需要经常点击屏幕，有助于锻炼手指灵活性，可以提高手语能力。

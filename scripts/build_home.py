@@ -70,7 +70,7 @@ ICON_SETS = {
     "bombplane": "20261124-sign-games", "fruitbomb": "20261124-sign-games", "barbapapa": "20261124-sign-games",
     "codenames": "20261124-sign-games", "snowleopard": "20261124-sign-games", "skull": "20261125-skull",
     "perfectmenu": "20261125-perfectmenu", "naimahjong": "20261127-naimahjong-tile", "xiaoai-warm-cabin": "20261126-xiaoai-warm-cabin",
-    "shouyu-shitingshuo": "20261127-shouyu-shitingshuo",
+    "shouyu-shitingshuo": "20261127-shouyu-shitingshuo", "sixiancard": "20261212-sixiancard",
 }
 ICON_SIZE = 320
 ICP_RECORD = "京ICP备2026010742号-3"
