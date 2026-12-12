@@ -12,7 +12,7 @@
 
 - `nginx/shouyulove.server.conf`：本站独立虚拟主机基线（含真实地址信任、ACME 验证路径、词典会话限流及各子站片段引用；签名密钥 `/etc/shouyulove/dict-guard-signing.conf` 仅留服务器，不入库，详见 [词典访问保护](../../docs/dictionary-campus-access.md)）。
 - `nginx/conf.d/`：本站限流区、HTML 私有访问统计格式（`shouyulove-visit-format.conf`）、词典 upstream；`nginx/snippets/` 保存主站、作品集点击（`shouyulove-portfolio-click.conf`）及部分子站路由快照。
-- `systemd/system-shouyulove.slice`：为同域后台服务设置共享资源预算（CPUQuota 200%、MemoryHigh 2G、MemoryMax 3G；当前涵盖 `signtrace`、`shouyu-game`、`jieguo`、`sign-language-festival`、`sign-year-end-summary`、`shouyulove-stats`、`signplay-bank`、`flyinghands`、`shouyulove-auth`、`shouyulove-drive`、`shouyulove-drive-fb` 共 11 个活跃单元）。传情会意无独立 Git 仓库，其 unit 保留在本目录；其余子项目 unit 在各自仓库维护。
+- `systemd/system-shouyulove.slice`：为同域后台服务设置共享资源预算（CPUQuota 200%、MemoryHigh 2G、MemoryMax 3G；当前涵盖 `signtrace`、`shouyu-game`、`jieguo`、`sign-language-festival`、`sign-year-end-summary`、`shouyulove-stats`、`signplay-bank`、`flyinghands`、`shouyulove-auth`、`shouyulove-drive`、`shouyulove-drive-fb` 共 11 个活跃单元；2026-12-12 起加上首页留言板 `shouyulove-feedback`，共 12 个，其 unit、Nginx 片段与安装器在 `../feedback/`）。传情会意无独立 Git 仓库，其 unit 保留在本目录；其余子项目 unit 在各自仓库维护。
 - `ssh/90-wishingcat-password.conf` 与 `sudoers/90-wishingcat`：所有者账号 `wishingcat` 专用密码登录片段与免密 sudo 规则（`root:root`、`0440`，配合 `docker` 组权限；服务器不存明文凭据于仓库，验收与撤销步骤见 [当前运维状态](../../docs/operations-current.md)）。
 - 私有统计源码与安装器位于 `../private_stats/`（统计口径见 [后台统计说明](../../docs/private-statistics.md)）；数据库、HMAC 密钥、账户、查询记录与个人报告永不入库。
 

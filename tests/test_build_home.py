@@ -110,6 +110,29 @@ class NextPagesTest(unittest.TestCase):
         self.assertTrue(used <= defined, used - defined)
         self.assertEqual(defined, used)
 
+    def test_home_carries_the_message_board_and_its_copy_stays_in_markup(self):
+        for hook in ['<dialog class="fb" id="feedback"', 'class="fb-open fb-fab"', '<template id="fb-item">',
+                     'name="text" maxlength="500"', 'name="name" type="text" maxlength="20"', "'/__syl/feedback'"]:
+            self.assertIn(hook, self.home)
+            self.assertNotIn(hook, self.portfolio)
+        self.assertEqual(self.home.count('class="fb-open'), 3)  # masthead, footer, floating button
+        # The typefaces are cut to what the markup shows, so no sentence may live only in the script.
+        markup = re.sub(r"<(script|style)\b.*?</\1>", "", self.home, flags=re.S)
+        for words in [*build_home.FEEDBACK.values(), *build_home.FEEDBACK_SAYS.values()]:
+            self.assertIn(words, markup)
+        script = (ROOT / "scripts/feedback.js").read_text(encoding="utf-8")
+        code = re.sub(r"//[^\n]*", "", script)
+        self.assertIsNone(re.search(r"[\u4e00-\u9fff]", code))
+        for key in re.findall(r"\bsay\.([a-z]+)", code):
+            self.assertIn(key, build_home.FEEDBACK_SAYS)
+        # Whatever the board can refuse with, the page has words for.
+        server = (ROOT / "deploy/feedback/server.py").read_text(encoding="utf-8")
+        for code in set(re.findall(r'(?:Refused|refuse)\(\d+, "([a-z]+)"\)', server)):
+            self.assertIn(code, build_home.FEEDBACK_SAYS)
+        # Messages are other people's words: they are set as text and shown in the reader's own typeface.
+        self.assertNotIn("innerHTML", script)
+        self.assertEqual(sketch.note_svg(), sketch.note_svg())
+
     def test_pages_include_icp_and_compliance_notice(self):
         for document in (self.home, self.portfolio):
             self.assertIn(build_home.ICP_RECORD, document)

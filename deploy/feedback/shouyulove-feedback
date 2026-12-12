@@ -1,0 +1,5 @@
+#!/bin/sh
+# list | hide ID... | show ID... | hide-writer ID | delete ID...
+command=${1:-list}
+[ $# -gt 0 ] && shift
+exec runuser -u shouyulove-feedback -- /usr/bin/python3 -B /opt/shouyulove-feedback/server.py "$command" --db /var/lib/shouyulove-feedback/feedback.sqlite "$@"

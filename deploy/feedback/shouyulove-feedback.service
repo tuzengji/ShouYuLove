@@ -1,0 +1,26 @@
+# /etc/systemd/system/shouyulove-feedback.service
+[Unit]
+Description=ShouYuLove homepage message board
+After=network.target
+
+[Service]
+Slice=system-shouyulove.slice
+Type=simple
+User=shouyulove-feedback
+Group=shouyulove-feedback
+UMask=0077
+StateDirectory=shouyulove-feedback
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -B /opt/shouyulove-feedback/server.py serve --db /var/lib/shouyulove-feedback/feedback.sqlite --port 8770
+Restart=on-failure
+RestartSec=3
+MemoryMax=128M
+TasksMax=64
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/shouyulove-feedback
+
+[Install]
+WantedBy=multi-user.target

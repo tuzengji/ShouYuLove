@@ -79,6 +79,18 @@ COMPLIANCE_LINES = (
     "本站为学生个人维护的公益手语学习与社团项目展示网站，非北京大学官方网站，与校方无隶属关系。",
     "站内展示及索引的图文、词典与音视频素材版权归原权利人或创作者所有，仅用于公益学习与交流；如权利人认为内容涉侵权或需下架，请联系微信 tuzengji 处理。",
 )
+# 首页留言板（2026-12-12）：谁都可以写，署名或匿名，写下的所有人都能看到。后台在 deploy/feedback/。
+# 便签上会出现的每一句话都写在这里并放进标记，脚本里不放文案，裁字体时才数得到这些字。
+FEEDBACK = {
+    "open": "留言", "title": "留言板", "close": "关上", "text": "意见、建议，或者想说的话", "name": "名字，不填就是匿名",
+    "send": "发布", "all": "大家的留言", "more": "再看一些", "retry": "再试一次",
+}
+FEEDBACK_SAYS = {
+    "hint": "发布后所有人都能看到。", "sending": "正在发布", "sent": "已发布。", "anon": "匿名", "none": "还没有留言。",
+    "lost": "没连上，稍后再试。", "empty": "先写点什么。", "long": "太长了，最多 500 字。", "slow": "发得太快了，过一会儿再发。",
+    "busy": "今天的留言已经很多，明天再来。", "same": "这句话已经发过了。", "bad": "这条发不出去，改一改再试。",
+    "just": "刚刚", "minutes": " 分钟前", "hours": " 小时前", "year": " 年 ", "month": " 月 ", "day": " 日",
+}
 escape = html.escape
 
 
@@ -120,6 +132,36 @@ def brand_paths():
     paths = re.findall(r'<path d="([^"]+)"', mark)
     assert group and len(paths) == 4, "The brand mark changed; review the hand-drawn hands."
     return dict(zip(["heart", "hand", "thumb", "cuff"], paths))
+
+
+def feedback_opener():
+    """The plain-text way in, for the masthead and the footer."""
+    return f'<button class="fb-open fb-link" type="button" aria-haspopup="dialog">{escape(FEEDBACK["open"])}</button>'
+
+
+def feedback_board():
+    """The floating button, the sheet it opens, and the blank a message is written onto."""
+    copy = FEEDBACK
+    says = "".join(f' data-{key}="{escape(words, quote=True)}"' for key, words in FEEDBACK_SAYS.items())
+    return (
+        f'<button class="fb-open fb-fab" type="button" aria-haspopup="dialog">{sketch.note_svg()}<span>{escape(copy["open"])}</span></button>'
+        f'<dialog class="fb" id="feedback" aria-labelledby="fb-title"{says}>'
+        f'<header class="fb-head">{heading(copy["title"], 1, extra=" id=\"fb-title\"")}'
+        f'<button class="fb-close" type="button" aria-label="{escape(copy["close"], quote=True)}">{sketch.cross_svg()}</button></header>'
+        '<div class="fb-body"><form class="fb-form" novalidate>'
+        f'<textarea name="text" maxlength="500" required aria-label="{escape(copy["open"], quote=True)}" '
+        f'placeholder="{escape(copy["text"], quote=True)}"></textarea>'
+        f'<div class="fb-row"><input name="name" type="text" maxlength="20" autocomplete="off" '
+        f'aria-label="{escape(copy["name"], quote=True)}" placeholder="{escape(copy["name"], quote=True)}"/>'
+        '<span class="fb-count latin" aria-hidden="true">0/500</span>'
+        f'<button class="fb-send" type="submit" disabled>{escape(copy["send"])}</button></div>'
+        f'<p class="fb-note" role="status">{escape(FEEDBACK_SAYS["hint"])}</p></form>'
+        f'<div class="fb-all"><h3>{escape(copy["all"])}</h3><i aria-hidden="true"></i><span class="latin"></span></div>'
+        f'<ul class="fb-list"></ul>'
+        f'<p class="fb-state" hidden><span></span><button type="button" hidden>{escape(copy["retry"])}</button></p>'
+        f'<button class="fb-more" type="button" hidden>{escape(copy["more"])}</button></div></dialog>'
+        '<template id="fb-item"><li class="fb-item"><p class="fb-meta"><span class="fb-who"></span><time></time></p>'
+        '<p class="fb-text"></p></li></template>')
 
 
 def hand(kind, slot):
@@ -261,10 +303,10 @@ def home_page(content, constants):
                      for index, item in enumerate(content["boundaries"]))
     members = "".join(f'<li class="rise" style="--i:{index}">{escape(member)}</li>' for index, member in enumerate(content["members"]))
     return "".join([
-        head("以手予爱 ShouYuLove", content["identity"] + "（个人维护的公益手语学习与社团项目展示网站，非北京大学官方网站）", "https://shouyulove.cn/", constants, ["next.css", "home.css"]),
+        head("以手予爱 ShouYuLove", content["identity"] + "（个人维护的公益手语学习与社团项目展示网站，非北京大学官方网站）", "https://shouyulove.cn/", constants, ["next.css", "home.css", "feedback.css"]),
         '<body id="top">', sketch.drawings(brand_paths()),
         '<section class="hero"><header class="mast wrap"><span>心创组</span>',
-        f'<a href="/portfolio/">{escape(content["portfolio"]["title"])}</a></header>',
+        f'<nav class="mast-nav">{feedback_opener()}<a href="/portfolio/">{escape(content["portfolio"]["title"])}</a></nav></header>',
         '<div class="wrap hero-copy"><h1 aria-label="以手予爱 ShouYuLove">', characters("以手予爱"),
         f'<span class="latin">ShouYuLove</span></h1><p class="hero-id">{escape(content["identity"])}</p></div>',
         hand("give", "heart-from"), '</section>',
@@ -278,13 +320,13 @@ def home_page(content, constants):
         '</main>',
         '<footer class="finale"><div class="finale-inner">', hand("take", "heart-to"),
         f'<div class="wrap finale-copy"><p class="word">{name}</p>',
-        f'<nav><a href="/portfolio/">{escape(content["portfolio"]["title"])}</a><a href="#top">回到顶部</a></nav></div></div>',
-        compliance_block(content["identity"], extra_class="wrap"), '</footer>',
+        f'<nav><a href="/portfolio/">{escape(content["portfolio"]["title"])}</a>{feedback_opener()}<a href="#top">回到顶部</a></nav></div></div>',
+        compliance_block(content["identity"], extra_class="wrap"), '</footer>', feedback_board(),
         '<svg id="route" aria-hidden="true"><defs><clipPath id="route-walked"><rect x="0" y="0" width="0" height="0"/></clipPath></defs>',
         '<path class="route-ahead"/><path class="route-done" clip-path="url(#route-walked)"/></svg>',
         f'<div id="heart" aria-hidden="true"><div class="heart-in"><div class="heart-art">{sketch.heart_svg(rays=True)}</div></div></div>',
         f'<template id="spark">{sketch.heart_svg()}</template>',
-        scripts("next.js", "home.js"), '</body></html>\n'])
+        scripts("next.js", "home.js", "feedback.js"), '</body></html>\n'])
 
 
 def portfolio_page(content, constants):

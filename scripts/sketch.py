@@ -287,6 +287,35 @@ def drawings(paths):
             + "".join(parts) + '</defs></svg>')
 
 
+def note_svg():
+    """The mark on the message button: a speech bubble in ink with a small heart inside, over a flat colour printed
+    slightly out of register. Its own seed, so the other drawings stay put."""
+    rng = random.Random(20261212)
+    arc = lambda cx, cy, r, start, stop: [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
+                                           for a in range(start, stop + 1, 15)]
+    # Clockwise from the top left corner; the tail drops from the lower left, toward whoever is speaking.
+    bubble = (arc(17, 17, 9, 180, 270) + arc(47, 17, 9, 270, 360) + arc(47, 37, 9, 0, 90)
+              + [(31, 46), (18, 58), (20, 46)] + arc(17, 37, 9, 90, 180))
+    heart = [(32 + 9.5 * x, 27.5 - 9.5 * y) for x, y in
+             ((math.sin(t) ** 3, (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 16)
+              for t in (math.tau * i / 28 for i in range(28)))]
+    frames = "".join(f'<g><path d="{brush(bubble, rng, 1.7, .55, closed=True, lap=6, taper=7, spacing=3.4)}"/>'
+                     f'<path d="{brush(heart, rng, 1.1, .2, closed=True, lap=3, taper=4, spacing=2.2)}"/></g>'
+                     for _ in range(FRAMES))
+    return ('<svg class="note-art" viewBox="0 0 64 64" aria-hidden="true">'
+            f'<path class="note-wash" d="{wash(bubble, rng, 1.0, .7, (3.2, 3.4))}"/>'
+            f'<path class="note-heart" d="{smooth(resample(heart, 2.4, closed=True))}"/>'
+            f'<g class="boil" fill="{INK}">{frames}</g></svg>')
+
+
+def cross_svg():
+    """Two quick strokes, for closing the message sheet."""
+    rng = random.Random(20261213)
+    strokes = "".join(f'<path d="{brush(line, rng, 1.5, .4, taper=5, spacing=2)}"/>'
+                      for line in ([(7, 7), (16, 15.5), (25, 25)], [(25, 7), (16.5, 16), (7, 25)]))
+    return f'<svg viewBox="0 0 32 32" aria-hidden="true" fill="{INK}">{strokes}</svg>'
+
+
 def boil(name):
     """The frames of one drawing; CSS shows them in turn."""
     return '<g class="boil">' + "".join(f'<use href="#sk-{name}-{frame}"/>' for frame in range(1, FRAMES + 1)) + '</g>'
