@@ -36,7 +36,7 @@
 
   function tell(words, bad) {
     clearTimeout(quiet);
-    note.textContent = words || say.hint;
+    note.textContent = words || '';
     note.classList.toggle('is-bad', !!bad);
     if (words) quiet = setTimeout(tell, 6000);
   }

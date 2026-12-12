@@ -2,7 +2,7 @@
 
 ## 当前发布基线（2026-11-27）
 
-- **当前线上版本**：`20261212T083151Z-astra-home`（上一版本 `20261211T053116Z-astra-home`），共 **1,289 个运行文件、34 条页面路由、5 个相对链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` → `https://39.96.206.228/`），总计 `217,257,059` 字节。2026-12-12 首页加了留言板：`deploy/nginx-home.locations.conf` 多引入一个片段 `/etc/nginx/snippets/shouyulove-feedback.conf`（由 `deploy/feedback/install.py` 安装，须先于带这一行的首页片段装好，否则 `nginx -t` 不过、发布脚本会回滚）。
+- **当前线上版本**：`20261212T085125Z-astra-home`（上一版本 `20261212T083151Z-astra-home`），共 **1,289 个运行文件、34 条页面路由、5 个相对链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` → `https://39.96.206.228/`），总计 `217,256,931` 字节。2026-12-12 首页加了留言板：`deploy/nginx-home.locations.conf` 多引入一个片段 `/etc/nginx/snippets/shouyulove-feedback.conf`（由 `deploy/feedback/install.py` 安装，须先于带这一行的首页片段装好，否则 `nginx -t` 不过、发布脚本会回滚）。
 - **本轮变更范围**：首页 `/` 与作品集 `/portfolio/` 整体换成由 `scripts/build_home.py --site` 生成的二维手绘风页面（各一个 HTML 文件），新增 `/assets/next-*` 下的字体子集与 25 个图标，Nginx 路由片段与其余 1,090 个文件未变；随后按用户要求把十条较长的作品简介改成一句短话（`20261127T095945Z-astra-home`，文案变化后重新生成 2 个字体子集），再把全部矢量作品图标换成同色描边（`20261127T102847Z-astra-home`，新增 23 个图标文件，旧图标文件保留），随后调亮图标颜色、把「心创组内部使用」改名为「心创组」、调整首屏字号与愿景段落对齐，并用 `scripts/legacy_pages.py` 统一旧页面的方形图、主站标识图标、分类名与简介（`20261127T104339Z-astra-home`）；发布前必须最后运行一次 `build_home.py --site`，否则旧版首页和作品集会被重新发布。上一轮变更：在「核心创意」第 4 位接入「手语视听说」（`https://shouyulove.cn/shouyu-shitingshuo/`，设计者李昌昊），按以手予爱家族风格设计柔和彩色视频台词与对话泡图标（`project-logos/20261127-shouyu-shitingshuo/`，同步补齐子站标签页与桌面图标），完整重建覆盖 625 字的中文字体与双套 WebGL MSDF 图集（`syl-v1-1-shitingshuo`），保留全部旧版不可变资源。详见 [当前运维状态](../docs/operations-current.md)。
 - **静态资源与子站隔离**：
   - 既有大体积三维与媒体资源经私有 OSS 与 CDN `https://assets.shouyulove.cn/v/20261020-flyinghands/`（`cdn-manifest.json` 311 项）提供；后续增量静态资源（`origin-asset-manifest.json` 844 项）由 ECS 提供。CDN 发布与证书手动续签说明见 [CDN 维护说明](../docs/cdn-oss.md)。
@@ -23,6 +23,7 @@
 
 | 日期 | 主站发布版本 | 文件 / 路由 / 规模 | 核心变更 |
 | --- | --- | --- | --- |
+| 2026-12-12 | `20261212T085125Z-astra-home` | 1,289 文件 / 34 路由 / `217,256,931` B | 留言板的输入框去掉横线，去掉「发布后所有人都能看到。」这句话；只换首页一个 HTML。发布包在 `/opt/shouyulove-maintenance/20261212-home-feedback-plain/stage/`（`prepare.py` 负责复制上一版、解包、备份并写 `request.json`），发布后删去 `20261211T052738Z` |
 | 2026-12-12 | `20261212T083151Z-astra-home` | 1,289 文件 / 34 路由 / `217,257,059` B | 首页加留言板（页眉、页尾和右下角的「留言」入口，浮在页面上的便签）；换首页与作品集两个 HTML、新增 2 个字体子集，首页片段多引入 `shouyulove-feedback.conf`。后台 `shouyulove-feedback.service`（`127.0.0.1:8770`）先装好再发布。发布包与后台安装包在 `/opt/shouyulove-maintenance/20261212-home-feedback/`，发布后删去 `20261127T151253Z` |
 | 2026-12-11 | `20261211T053116Z-astra-home` | 1,287 文件 / 34 路由 / `216,999,103` B | 标题里的「和」改为 `&`：「完美一餐 & 几个菜啊」；只换首页与作品集两个 HTML（字体子集本来就含全部 ASCII）。发布包在 `/opt/shouyulove-maintenance/20261211-home-perfectmenu-amp/stage/`，发布后删去 `20261211T051957Z` |
 | 2026-12-11 | `20261211T052738Z-astra-home` | 1,287 文件 / 34 路由 / `216,999,095` B | 「完美一餐」标题改为「完美一餐和几个菜啊」；首页与作品集重建，新增 2 个字体子集。发布包在 `/opt/shouyulove-maintenance/20261211-home-perfectmenu-title/stage/`。发布后删去 `20261127T131121Z`、`20261211T023831Z`、`20261211T025710Z` 三个旧版本目录 |

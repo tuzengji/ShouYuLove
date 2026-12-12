@@ -58,8 +58,8 @@
       "sha256": "ed9b3c46da055899b6ef63f4b254afed14eac12020b577754fce8e71a365eed6"
     },
     "index.html": {
-      "bytes": 188509,
-      "sha256": "56d16e7d63268d599b0c8b77f139a21909214c9590c04ea87e708d84d9823131"
+      "bytes": 188381,
+      "sha256": "94487651b38a39a0188981e313c0b9d610a812be3558626afe042403fc776ee8"
     },
     "portfolio/index.html": {
       "bytes": 148680,
@@ -5210,5 +5210,5 @@
       "sha256": "0f630e02a24d889473bceb913c29834387871ddfae5aa24220937ba1cce02aab"
     }
   },
-  "bytes": 217257059
+  "bytes": 217256931
 }

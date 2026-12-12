@@ -62,10 +62,10 @@ html.fb-on body { padding-right: var(--fb-bar, 0px); overflow-x: clip; }
 .fb-close:active { transform: scale(.88); }
 .fb-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 32px 30px; scrollbar-width: thin; scrollbar-color: var(--sage) transparent; }
 
-/* 写：一张横线纸，下面一行签名 */
+/* 写：一张白纸，下面一行签名（用户不要横线，2026-12-12） */
 .fb-form textarea, .fb-form input { display: block; width: 100%; margin: 0; color: var(--ink); font: 400 16px/30px var(--font-user); letter-spacing: .01em; -webkit-appearance: none; appearance: none; }
 .fb-form textarea { height: 142px; padding: 10px 16px 12px; resize: none; border: 1.2px solid var(--ink-3); border-radius: 18px 14px 19px 13px / 14px 19px 13px 18px;
-  background: linear-gradient(transparent 29px, var(--hair) 29px) 0 10px / 100% 30px local #fff;
+  background: #fff;
   transition: border-color .2s, box-shadow .3s var(--glide); }
 .fb-form textarea:focus { outline: none; border-color: var(--ink); box-shadow: 3px 4px 0 var(--sun); }
 .fb-form ::placeholder { color: var(--ink-3); opacity: .72; font-family: var(--font-body); letter-spacing: .04em; }

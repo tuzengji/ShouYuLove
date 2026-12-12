@@ -86,7 +86,7 @@ FEEDBACK = {
     "send": "发布", "all": "大家的留言", "more": "再看一些", "retry": "再试一次",
 }
 FEEDBACK_SAYS = {
-    "hint": "发布后所有人都能看到。", "sending": "正在发布", "sent": "已发布。", "anon": "匿名", "none": "还没有留言。",
+    "sending": "正在发布", "sent": "已发布。", "anon": "匿名", "none": "还没有留言。",
     "lost": "没连上，稍后再试。", "empty": "先写点什么。", "long": "太长了，最多 500 字。", "slow": "发得太快了，过一会儿再发。",
     "busy": "今天的留言已经很多，明天再来。", "same": "这句话已经发过了。", "bad": "这条发不出去，改一改再试。",
     "just": "刚刚", "minutes": " 分钟前", "hours": " 小时前", "year": " 年 ", "month": " 月 ", "day": " 日",
@@ -155,7 +155,7 @@ def feedback_board():
         f'aria-label="{escape(copy["name"], quote=True)}" placeholder="{escape(copy["name"], quote=True)}"/>'
         '<span class="fb-count latin" aria-hidden="true">0/500</span>'
         f'<button class="fb-send" type="submit" disabled>{escape(copy["send"])}</button></div>'
-        f'<p class="fb-note" role="status">{escape(FEEDBACK_SAYS["hint"])}</p></form>'
+        '<p class="fb-note" role="status"></p></form>'
         f'<div class="fb-all"><h3>{escape(copy["all"])}</h3><i aria-hidden="true"></i><span class="latin"></span></div>'
         f'<ul class="fb-list"></ul>'
         f'<p class="fb-state" hidden><span></span><button type="button" hidden>{escape(copy["retry"])}</button></p>'

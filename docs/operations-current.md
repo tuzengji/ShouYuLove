@@ -3,6 +3,7 @@
 ## 2026-12-12 首页留言板
 
 - 按用户要求在首页加了反馈意见的留言区：页眉、页尾各一个「留言」入口，离开首屏后右下角浮出「留言」按钮，点开是浮在页面上的便签；谁都可以写，署名或匿名，发布后所有人立刻可见，没有审核。主站版本 `20261212T083151Z-astra-home`（16:31 切换，上一版 `20261211T053116Z-astra-home`），1,289 个运行文件、`217,257,059` 字节；只换了首页与作品集两个 HTML、新增 2 个字体子集。发布后按保留规则删去 `20261127T151253Z`，现留 `20261204T082119Z`、`20261211T052738Z`、`20261211T053116Z`、`20261212T083151Z`。
+- 同日 16:51 切到 `20261212T085125Z-astra-home`：按用户要求去掉留言输入框里的横线和「发布后所有人都能看到。」这句话，只换首页一个 HTML（`217,256,931` 字节）；发布后删去中间版本 `20261211T052738Z`，现留 `20261204T082119Z`、`20261211T053116Z`、`20261212T083151Z`、`20261212T085125Z`。
 - 新增后台服务 `shouyulove-feedback.service`：`/opt/shouyulove-feedback/server.py`（源码 `deploy/feedback/`，Python 标准库加 SQLite），专用系统账号 `shouyulove-feedback`，监听 `127.0.0.1:8770`，归 `system-shouyulove.slice`（现共 12 个活跃单元），`MemoryMax=128M`。库与限流用的密钥在 `/var/lib/shouyulove-feedback/`（目录 `0700`、文件 `0600`）；不存网络地址，只存带密钥的哈希。
 - 共享 Nginx：新增片段 `/etc/nginx/snippets/shouyulove-feedback.conf`（只有一条 `location = /__syl/feedback`，沿用 `syl_req`、`syl_conn` 限流，请求体上限 4k），由 `shouyulove-home.conf` 引入；首页片段随主站发布脚本持锁更换，父级站点配置未改（哈希仍为 `e70373b0…`）。接口返回 JSON，不进入页面访问统计。
 - 快照前热备：`/usr/local/sbin/shouyulove-presnap-backup.py` 的 `SQLITE_TARGETS` 加了 `shouyulove-feedback/feedback.sqlite`（第 10 份库），改之前的脚本留在 `/opt/shouyulove-maintenance/20261212-home-feedback/shouyulove-presnap-backup.py.before`；改完手动跑了一次，10 份库全部通过完整性检查。
