@@ -2,11 +2,11 @@
 
 [以手予爱](https://shouyulove.cn/) 是北京大学学生爱心社手语分社心创组的介绍主页与作品导航，首页 `/` 与作品集 `/portfolio/` 是由 `scripts/build_home.py` 生成的二维手绘风轻量页面；`/the-studio/` 与 `/projects/<id>/` 仍是 Astra/Nuxt、GSAP 和 WebGL 的旧运行层。
 
-## 当前运行概览（2026-11-27）
+## 当前运行概览（2026-12-13）
 
-- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261127T151253Z-astra-home`（上一版本 `20261127T131121Z-astra-home`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **1,283 个运行文件、34 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `216,557,135` 字节。
+- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261213T150948Z-astra-home`（上一版本 `20261212T125702Z-astra-home`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **1,316 个运行文件、34 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `220,622,638` 字节。
 - **作品规模（25 个项目）**：包含 7 个核心创意、11 个手语游戏、3 个心创组与 4 个其他作品；公开文字与多入口配置读取绑定正文源（公开副本为 `content-source.md`）。
-- **静态加速与源站分工**：大体积三维、图像与音频对象经私有 OSS 与 `assets.shouyulove.cn/v/20261020-flyinghands/`（`cdn-manifest.json` 311 项）分发；后续增量静态资源（`origin-asset-manifest.json` 844 项，含新版首页与作品集的字体子集和作品图标）、HTML 页面、外部跳转和私有访问统计由原 ECS 直接提供。腾讯旧机 `49.232.193.175` 已于 2026-10-28 重装退役，词典经本机直连 CLab。
+- **静态资源**全部由主站 ECS 同域提供，包含 32 个旧页面使用的图片、音频和三维资源。[源站清单](origin-asset-manifest.json) 覆盖所有共享文件。旧 CDN 与 OSS 的发布记录见[迁移记录](docs/cdn-oss.md)。
 - **说明文档索引**：[当前运维状态](docs/operations-current.md) 汇总服务器职责与近期全部上线变更；[作品集维护说明](docs/portfolio-maintenance.md) 记录目录排版、图标、字体与多入口按钮约定；[迁移与维护](迁移与维护.md) 说明服务与数据边界；[部署说明](deploy/README.md) 说明白名单发布与回滚流程；[验证记录](VALIDATION.md) 归档各版本验收证据。
 
 ## 近期重要更新

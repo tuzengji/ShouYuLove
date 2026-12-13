@@ -1,4 +1,18 @@
-# 主站 CDN 与 OSS
+# 主站静态资源迁回 ECS
+
+## 2026-12-13 同域发布
+
+从 `20261213T150948Z-astra-home` 起，主站直接提供页面、脚本、三维文件、图片和音频。旧域名 `assets.shouyulove.cn` 已暂停解析。发布使用 [运行白名单](../runtime-manifest.json)，[源站清单](../origin-asset-manifest.json) 由它生成。无需上传 OSS、发布 CDN 或续签旧域名证书。
+
+旧页面改用 `syl-v1-1-origin` 模块。已发布的旧版脚本保持原字节，旧标签页可刷新取得新版。回滚时保留同域模块和资源路径，避免直接切回依赖 CDN 的版本。
+
+## 资源下线结果
+
+CDN 控制台显示 `assets.shouyulove.cn` 已停止。专用私有 Bucket `shouyulove-static-20261018` 保留名称，两个版本共 566 个对象已备份并清空。文件和分片上传列表均为空。原流量包未开启自动复购。主站根域、`www` 及 ECS 快照保持原配置。
+
+## 历史发布记录
+
+下文只记录退役前的配置及操作。`cdn-manifest.json` 是 2026-10-20 的历史清单。两版静态文件可用 Git 提交 `5c9e0c0`、`2d32c5c` 及对应的 `scripts/prepare_cdn.py` 在本地重建，并按各版清单校验。
 
 ## 2026-11-16 通行证双入口脚本更新
 
@@ -28,7 +42,7 @@
 
 「飞手传书」（王宁静设计）已加入核心创意，地址为 https://shouyulove.cn/flyinghands/ 。主站版本 `20261020T123649Z-astra-home`，354 个文件、20 条页面路由、11 个项目；资源使用 CDN 新前缀 `/v/20261020-flyinghands/`。发布与回滚信息见 [当前运维状态](operations-current.md)。
 
-## 当前配置
+## 退役前配置
 
 | 项目 | 值 |
 | --- | --- |
@@ -60,11 +74,11 @@ RAM 角色 `AliyunCDNAccessingPrivateOSSRole` 只信任 `cdn.aliyuncs.com`。已
 
 专用 Let's Encrypt 证书覆盖 `assets.shouyulove.cn`，已获用户明确同意后上传至 CDN，名称 `assets-shouyulove-20261018`，有效至 **2027-01-16 15:09:33（北京时间）**。原件保存在 ECS `/etc/letsencrypt/live/assets.shouyulove.cn/`；本机临时上传副本已删除，私钥不得进入仓库、日志或网站目录。
 
-**这张资源域名证书目前需要手动续签和重新上传。** 本次使用 DNS-01 手动验证，未设置 DNS 验证 hook 或 CDN 自动部署凭据。应在 2026-12-17 前安排续签，并在到期前确认 CDN 返回新证书。只针对 `assets.shouyulove.cn` 的 lineage 操作；根域与 www 的现有自动续期不变。不要把原站续期演练成功误写成 CDN 证书已支持自动续期。
+这张资源域名证书当时需要手动续签和重新上传。当时使用 DNS-01 手动验证，未设置 DNS 验证 hook 或 CDN 自动部署凭据。根域与 www 的自动续期独立运行。
 
 价格与计费口径参考：[CDN 与 OSS 加速计费](https://help.aliyun.com/zh/cdn/product-overview/billing-of-oss-content-acceleration)、[静态 HTTPS 请求计费](https://help.aliyun.com/zh/cdn/product-overview/billing-of-https-requests-for-static-content/)。
 
-## 后续构建与发布
+## 旧版构建与发布流程
 
 1. 按现有流程构建并校验运行白名单；公开正文继续由绑定 MD 维护。为每次资源改动分配新的 `/v/<版本>/`，不要覆盖已缓存的对象。
 2. 使用 `prepare_cdn.py`，从经过校验的运行目录生成 `site/`、`upload/`、`manifest.json` 和 `cdn-manifest.json`。工具只导出白名单内的 shared 资源，保留 ECS 原有静态文件字节，避免已打开页面的延迟请求失效。经典排序 Worker 与安装清单继续同源。

@@ -26,4 +26,4 @@ Certbot 本域 lineage 为 `/etc/letsencrypt/live/shouyulove.cn`，通过 `/var/
 ssh shouyulove-aliyun 'certbot renew --cert-name shouyulove.cn --dry-run --no-directory-hooks'
 ```
 
-注：CDN 资源域名 `assets.shouyulove.cn` 使用独立 DNS-01 证书（到期日 `2027-01-16`），不在上述自动续期覆盖范围内，须按 [CDN 说明](../../docs/cdn-oss.md) 手动续签并上传。
+旧资源域名 `assets.shouyulove.cn` 的解析已暂停。静态资源已迁回主站，无需为该域名单独续签或上传 CDN 证书。详见[迁移记录](../../docs/cdn-oss.md)。
