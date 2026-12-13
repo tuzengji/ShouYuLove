@@ -38,6 +38,9 @@ FONT_SOURCE = ROOT / "output/deployment/shouxiaoyu-v2-20261114/font-source"
 RUNTIME_VERSION = "syl-v1-1-shitingshuo"
 FONT_VERSION = "syl-v1-1-shitingshuo"
 MODULE_VERSION = "syl-v1-1-shitingshuo"
+# The Nuxt import graph changed when media moved back to the main site.
+# Styles, bootstrap and shortcut files keep their existing immutable URLs.
+CHUNK_VERSION = "syl-v1-1-origin"
 STYLE_VERSION = "syl-v1-1-sign-games"
 PORTFOLIO_CLICKS_VERSION = "syl-v1-1-20261017"
 PROJECT_ENTRIES_VERSION = "syl-v1-1-five-games"
@@ -403,7 +406,7 @@ def runtime_chunks(wordmark=None):
     wordmark = loader_wordmark() if wordmark is None else wordmark
     assets = OUT / SHARED / "assets"
     modules = sorted(assets.glob("*.js"))
-    renames = {p.name: p.stem + "." + MODULE_VERSION + ".js" for p in modules}
+    renames = {p.name: p.stem + "." + CHUNK_VERSION + ".js" for p in modules}
     # Font definitions live only in the shared, first-paint stylesheet.
     font_definitions = 0
     for path in sorted(assets.glob("*.css")):
@@ -541,7 +544,7 @@ def runtime_chunks(wordmark=None):
             text = text.replace(old, '', 1)
         for old, new in renames.items():
             text = text.replace(old, new)
-        (assets / renames[path.name]).write_text(optimize_chunk(path.name, text, MODULE_VERSION))
+        (assets / renames[path.name]).write_text(optimize_chunk(path.name, text, CHUNK_VERSION))
         path.unlink()
     return renames
 

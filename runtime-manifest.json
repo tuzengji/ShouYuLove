@@ -74,16 +74,16 @@
       "sha256": "69f122a1d9f611d6af9bbd497d5cd5805525b11fc3db4998d89b31508b4007f0"
     },
     "projects/2026-sign-language-cultural-festival/index.html": {
-      "bytes": 153911,
-      "sha256": "e6d5fe101967eaff47e45a2fcb27bde663bb384ec984b416402ebfc36dc8d38b"
+      "bytes": 153768,
+      "sha256": "7ec8e5c6f5562673b954c7047f62a33c5ae5188f327dbd5b73608da73a2aac2b"
     },
     "projects/2026-year-end-summary/_payload.json": {
       "bytes": 1037,
       "sha256": "ea298fabb087885166cee6166b0b36c00a7ea38f47e61e501516713c1914077e"
     },
     "projects/2026-year-end-summary/index.html": {
-      "bytes": 153896,
-      "sha256": "73ab89758ed42b1035c8387cfa4dd066093cfc4ee92ac5ad024dda4d61a3c66b"
+      "bytes": 153753,
+      "sha256": "c779d29630ef8750983bf242273b19c37b7ee7efc989dcdf2a769e962b842334"
     },
     "projects/_payload.json": {
       "bytes": 350,
@@ -94,188 +94,188 @@
       "sha256": "71529ec851dde2e340b65a28de7e40151024169d9d79899f50f5885da4021bbc"
     },
     "projects/barbapapa/index.html": {
-      "bytes": 153814,
-      "sha256": "4c4f7974b9ca0000c2baf623b85750991cdb285b0d51c4514b4afab465120baf"
+      "bytes": 153671,
+      "sha256": "924b7925b2752a87614423531409b38933aff9abff92925888cfe6868d2d8feb"
     },
     "projects/beida-zhidao/_payload.json": {
       "bytes": 807,
       "sha256": "f8f5a8356fa86590916daa4d91316697f7fa38d3050e27b8598e0e8be5246633"
     },
     "projects/beida-zhidao/index.html": {
-      "bytes": 153841,
-      "sha256": "4d4f3b0e2034f00549627587bd2e952f2f4c7d025c7b5e24bb6ee57be00cdc4d"
+      "bytes": 153698,
+      "sha256": "691fd7c10c93b274a4427af6b3bb81b2f36e9c561b28e593e089961d8a51bd55"
     },
     "projects/bombplane/_payload.json": {
       "bytes": 793,
       "sha256": "01e1f1a32993ff4b781b101f7d304cc4d9d897541ee1f7cfde07bb3fa9581f06"
     },
     "projects/bombplane/index.html": {
-      "bytes": 153808,
-      "sha256": "b764c606752526d7ac8aa87e768f0ecc0c9458f0d93204c9df0ecf131eed08ee"
+      "bytes": 153665,
+      "sha256": "933aecc644e851f013c7bcabff3394419e0744f80e3a68deb04ebfe30f62236e"
     },
     "projects/chuanqinghuiyi/_payload.json": {
       "bytes": 852,
       "sha256": "5017a3d3a036f1a6b65a69f67b2dba5c480450ce1700a13edd94866adabd248d"
     },
     "projects/chuanqinghuiyi/index.html": {
-      "bytes": 153849,
-      "sha256": "1d074f72f65d50e3d4d9332de2b03bdb07ba749107a297a1e418a67bee43d074"
+      "bytes": 153706,
+      "sha256": "c2ef993eeba4d1c2825c9300fe6f02cb69d5e07ec0b678dccdc4c46cc5ec30ac"
     },
     "projects/codenames/_payload.json": {
       "bytes": 797,
       "sha256": "8b3b379f48eb05563db428caf35c1a927761aa3c42f2e3889fd8820fbf4f61df"
     },
     "projects/codenames/index.html": {
-      "bytes": 153814,
-      "sha256": "53d8380949c42ca84f2dfaf3bf84d1391967fc502d7e7e6a027b7110165dbd59"
+      "bytes": 153671,
+      "sha256": "db97e069ba226321f69dad79f453ac113baa7eb4af0b38ccf5d1d8ddea684cca"
     },
     "projects/dictionary/_payload.json": {
       "bytes": 806,
       "sha256": "3f1261784ee03396b84939157389a676c9b14e7bc26e1855b9aab4f65c1a59f0"
     },
     "projects/dictionary/index.html": {
-      "bytes": 153829,
-      "sha256": "41b47d088e0adb991064ef3e83fceba68e670220577a72f5baf726dd0b2afe65"
+      "bytes": 153686,
+      "sha256": "b1fca38d29a0e1bad5725fa95ee7274b0afed1e6cb8019a5da32dd98af91a747"
     },
     "projects/flyinghands/_payload.json": {
       "bytes": 823,
       "sha256": "981b70fa46bf46b551d4a15f405ae91b4767927a26fe2ddb2719b8300192ad21"
     },
     "projects/flyinghands/index.html": {
-      "bytes": 153820,
-      "sha256": "4dbf42155d7b7f7d19d4e7a778f41e7d190f36c46bbf3d911589dbbe6c080acd"
+      "bytes": 153677,
+      "sha256": "60be86f81d4267271cdcaa4c1441866b1a91902b532f0df2c192a05a125b5bb7"
     },
     "projects/fruitbomb/_payload.json": {
       "bytes": 799,
       "sha256": "b3119ca445381da09a0e8ebc09f2f5ed76703764020962555b2d4cde4adf7adc"
     },
     "projects/fruitbomb/index.html": {
-      "bytes": 153814,
-      "sha256": "15fa53c1881e5a0b86b045090f13600509f853b990fc0950c010a0f671a7dc0a"
+      "bytes": 153671,
+      "sha256": "313987d1cb439db185759118f05de161cbafed29e2df69a8c87a8a59d7eac997"
     },
     "projects/index.html": {
-      "bytes": 340,
-      "sha256": "7c3e10731c40d490577783bad03c2f428288e3b632fc8ecee676be73ab60c78f"
+      "bytes": 268,
+      "sha256": "81fb8202a16edb14ca020e271f4b3f83ec7a285a1eceb2b0cdd4fd8368f48917"
     },
     "projects/jieguo/_payload.json": {
       "bytes": 767,
       "sha256": "ccec2aa4c8b8b893f11a6f240838a798a40c1d2be7f64b48e52d97a39c49437e"
     },
     "projects/jieguo/index.html": {
-      "bytes": 153793,
-      "sha256": "51dcf904829af136d3e148f87c763e040f32e81012897ba31521232a0f5a2a08"
+      "bytes": 153650,
+      "sha256": "caaa92d0a018fd6648967a74f3dbbf40e174619b519c3e5a40c43aa3ba2bf73b"
     },
     "projects/naimahjong/_payload.json": {
       "bytes": 847,
       "sha256": "78863380b9f97419d751343073e71d7b76e8e6b7cf12964b4edbde3557a7199b"
     },
     "projects/naimahjong/index.html": {
-      "bytes": 153817,
-      "sha256": "abb5825556f5d9620fa8bf74fa511449a6160fe01017669ba95973b130b3ea72"
+      "bytes": 153674,
+      "sha256": "baf4899fc220f906b19eee1b058e2f004876cf68764ec720e233207003ce1b31"
     },
     "projects/perfectmenu/_payload.json": {
       "bytes": 823,
       "sha256": "5e660cb02b7b7291c95c388e5cdd68c4523c6809798c1ef229c47e34780651e9"
     },
     "projects/perfectmenu/index.html": {
-      "bytes": 153820,
-      "sha256": "92b876da3b7abe037365b3e7598b50a82118be6c08a3b5f5304c28af0b468dcb"
+      "bytes": 153677,
+      "sha256": "917f5c7a6e0ac2cc0adb1cafdb29d94bd1f05e7a604244ddae20e5963577030f"
     },
     "projects/pinhaoke/_payload.json": {
       "bytes": 764,
       "sha256": "af8d1375083695d7d565a35858d372ceab6f67230c1be10718144dec88bcb75a"
     },
     "projects/pinhaoke/index.html": {
-      "bytes": 153805,
-      "sha256": "d4fc00f1ca8f192d78559b306f9d2cae3f377d3fad813dffb5e6654549b275a2"
+      "bytes": 153662,
+      "sha256": "3069d7b76dd6708934a12d57fbd35dafbd8181b84572de68397a55aed4021e3b"
     },
     "projects/qinghua-zhidao/_payload.json": {
       "bytes": 823,
       "sha256": "26bd3a6b7dbd5fd8335d2241732687d080dd56d41eb08a3067da6433bdbb6344"
     },
     "projects/qinghua-zhidao/index.html": {
-      "bytes": 153847,
-      "sha256": "0a2c39e214294f15d3eedf18dd61d12fc011c18847bdf291bc239f13407be698"
+      "bytes": 153704,
+      "sha256": "cc40381841aeec6dd7530af47c434576f6331952cdcb3afb375cf49514144be3"
     },
     "projects/quna-study/_payload.json": {
       "bytes": 816,
       "sha256": "b2e762127a0a2db03402c5b4f683f1935b5510f75e10b45762929845749c30f8"
     },
     "projects/quna-study/index.html": {
-      "bytes": 153817,
-      "sha256": "1cb829ff464e7a5c0fd7f776f026078f8c66fbbcb950e44da11f2836b3d4255f"
+      "bytes": 153674,
+      "sha256": "57dfb87707f2050638d5d15421053cb116eadf6eeac88467aa1ad30482c0d09e"
     },
     "projects/shouxiaoyu/_payload.json": {
       "bytes": 805,
       "sha256": "9029d33aa2d6f725d092de4f37140556ce3cdc1b223a0f8fdeb91e69a13c9367"
     },
     "projects/shouxiaoyu/index.html": {
-      "bytes": 153811,
-      "sha256": "9ce4356b64151b7930df2eb3626daa784b9c3065aa3ccb46f63c7dcba69f2fef"
+      "bytes": 153668,
+      "sha256": "4cd7a367c01e9ee3cb9468d609bab3203d6d24199a61db8ba2b20d330782e41e"
     },
     "projects/shouyu-pass/_payload.json": {
       "bytes": 842,
       "sha256": "78f4505364b5290e1411413e4b6b5d13509eb916b041603a31ff7c18760e3e16"
     },
     "projects/shouyu-pass/index.html": {
-      "bytes": 153850,
-      "sha256": "defcf8a50d8cb58670f41f59b39ad5b5f849ca6483193f638e4ebb53ead0c005"
+      "bytes": 153707,
+      "sha256": "eb19c0d7f3a021cee99f97023ef54d7b6f2e14a25cd79589d2ccd912a7f38f2f"
     },
     "projects/shouyu-shitingshuo/_payload.json": {
       "bytes": 865,
       "sha256": "37fe0a6b5743f1f67579c3552417a77168832b4d3055a0758aa3e6de74d27d18"
     },
     "projects/shouyu-shitingshuo/index.html": {
-      "bytes": 153847,
-      "sha256": "b25912afe1b2d516de0eba107ccc00fd338cdb437df72ebfe9686134cced21fb"
+      "bytes": 153704,
+      "sha256": "af914848be8484b305611a4c7c944aaf3ca3596093513588bc755602c6d74b52"
     },
     "projects/signplay/_payload.json": {
       "bytes": 820,
       "sha256": "b6b99306313f27365e015b3b5ed5afe61a4e3400d5b544305dbb1098a828b808"
     },
     "projects/signplay/index.html": {
-      "bytes": 153829,
-      "sha256": "1767cf5d7ec979f9c4c1e04032a68392ec373d9677115875f863679db0183d01"
+      "bytes": 153686,
+      "sha256": "d3da22de43cc2c829fdb5392c6b7e71294a3d7fc5c1ea65bc092d725aa825720"
     },
     "projects/signtrace/_payload.json": {
       "bytes": 889,
       "sha256": "df8ea63d4594fad2f24f3c2ed6284bd06409640d0757d15b107d4f1f275a4fe0"
     },
     "projects/signtrace/index.html": {
-      "bytes": 153834,
-      "sha256": "80b7a6c1aa2726d473c57d117efdbf4bf2bc65bd54c0bb342e9217da6c335c5d"
+      "bytes": 153691,
+      "sha256": "3e5105482fa392ff64ee154f2e50d8ffa58ae4bffe61a7a0d3b06ff182b4f592"
     },
     "projects/skull/_payload.json": {
       "bytes": 778,
       "sha256": "38fc707010e0b5837abb1aeecb2708784dba94bd04fd66aedc3e3fd40c28f8d4"
     },
     "projects/skull/index.html": {
-      "bytes": 153796,
-      "sha256": "69aca87f166dd26ef9c18a3b6935ab32b3c3fbd5ff8c089763930fcd7a642a9b"
+      "bytes": 153653,
+      "sha256": "59c2d484b9d7a4ccb09d7ac2c8b8c425e113f0c34f9caf93dfb992f059e7fe75"
     },
     "projects/snowleopard/_payload.json": {
       "bytes": 820,
       "sha256": "357141a302e9f3567ea43d1e139aa0146990b3c3dee028316d6b3d17de0bc048"
     },
     "projects/snowleopard/index.html": {
-      "bytes": 153826,
-      "sha256": "ec10348c06c3c4e9208837f08504d6df52ca9db78445931c9bcb401a7221d443"
+      "bytes": 153683,
+      "sha256": "f4c9f52e39bcb1b5e53c077ebbaf84dac14fcbe6914396b585e82f93d96ee476"
     },
     "projects/xiaoai-warm-cabin/_payload.json": {
       "bytes": 886,
       "sha256": "7c22653c5e1096bea511890724eb38c430e0e8059bdb878eee2e239e03460908"
     },
     "projects/xiaoai-warm-cabin/index.html": {
-      "bytes": 153868,
-      "sha256": "1ecb508eb935f38245a1cb19cd3ffaa120607bf418c6c11ba7705722eae9391a"
+      "bytes": 153725,
+      "sha256": "cc6b08cff94d3bc6063f1c7ce2110543f3c38b1b6b09896b059ed3d4ce1b1cef"
     },
     "projects/xinchuang-drive/_payload.json": {
       "bytes": 818,
       "sha256": "055ca2317e0530b6cca351ca5ba64139195f4fe1fd9dd1100745ccba79b930d0"
     },
     "projects/xinchuang-drive/index.html": {
-      "bytes": 153832,
-      "sha256": "d9f8c1f1a822f86d7e742003a84435e17a4dc8e08582bc608b89068381edd0d9"
+      "bytes": 153689,
+      "sha256": "9d11771b1f0fd8187b926a163541921d949bf1ba9110494847b43bd81e3e7e50"
     },
     "sites/immersive-g-com-955afd14/shared/assets/AboutPage.BQbQtk7z.syl-v1-1-five-games.css": {
       "bytes": 6114,
@@ -345,6 +345,10 @@
       "bytes": 6275,
       "sha256": "f10c12a53e34e3548fac242a81bab178b99e8daa2f660a7d7a6aa437c13c7eca"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/AboutPage.DgUWXiAT.syl-v1-1-origin.js": {
+      "bytes": 6259,
+      "sha256": "9ec7030d3a9f281dcda27e97e5c0b61cf4af3cb90aad1ab3f938c0d6e67398ec"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/AboutPage.DgUWXiAT.syl-v1-1-perfectmenu.js": {
       "bytes": 6279,
       "sha256": "61914ae828b3f5f7f7182625ead5c3b24842aa59b066c84ddff07b996868ae7c"
@@ -400,6 +404,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/AllProjectsButton.BJXpRcDM.syl-v1-1-naimahjong.js": {
       "bytes": 20055,
       "sha256": "4e786fd623e0acf861a3bce42dacdc847095f06d214e32d6290432f636983e0c"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/AllProjectsButton.BJXpRcDM.syl-v1-1-origin.js": {
+      "bytes": 19843,
+      "sha256": "8d8cfe03ceb6ae52157058a40a3dc874b4778d6a675ca533d88bc4614bb7caaf"
     },
     "sites/immersive-g-com-955afd14/shared/assets/AllProjectsButton.BJXpRcDM.syl-v1-1-perfectmenu.js": {
       "bytes": 20057,
@@ -513,6 +521,10 @@
       "bytes": 5903,
       "sha256": "d2e53ed0e8370eaa41b8a49e2a77ef0c78241932942d3be8f17a87903d4f4c4d"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/BasicButton.D91CLqAw.syl-v1-1-origin.js": {
+      "bytes": 5899,
+      "sha256": "5ff1adca81e6f4a31c6152845af75591146d7769de37d003753e1c2744fd2b5b"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/BasicButton.D91CLqAw.syl-v1-1-perfectmenu.js": {
       "bytes": 5904,
       "sha256": "76f00ff2bcc338e396b358f007393fb9af36b8d2598081e885e87553ad8e6f17"
@@ -624,6 +636,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/BlocksPage.Bs5C7G0C.syl-v1-1-naimahjong.js": {
       "bytes": 1636,
       "sha256": "4914c1cb48550540e9560647cd5989b75f8d18f1e1fe848120c42712758e61a4"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/BlocksPage.Bs5C7G0C.syl-v1-1-origin.js": {
+      "bytes": 1632,
+      "sha256": "3ca76e960cfef1c6a4399fe3a27f4ad63a285ab4c6d7d8beacf8b378f8b3f1a3"
     },
     "sites/immersive-g-com-955afd14/shared/assets/BlocksPage.Bs5C7G0C.syl-v1-1-perfectmenu.js": {
       "bytes": 1637,
@@ -809,6 +825,10 @@
       "bytes": 10728,
       "sha256": "62855b7a3985a018852de8da3324d1d56d261779db01850c3b257f45d75acc32"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/HeroBlock.DoznkBHg.syl-v1-1-origin.js": {
+      "bytes": 10716,
+      "sha256": "0b4f4f01b6f01cb326860f30feccca5bd821d17b13b0f5a492e6b8be2288b519"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/HeroBlock.DoznkBHg.syl-v1-1-perfectmenu.js": {
       "bytes": 10731,
       "sha256": "935426bc8abfacc45ae917a436952b92372d22474a4f33fa52f701ac7a7f2c2a"
@@ -864,6 +884,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/HomePage.ClaPmn7U.syl-v1-1-naimahjong.js": {
       "bytes": 6406,
       "sha256": "f42149832f2127431cc16f2f5747a4116ba6de2ef63c88b38748195a14ab3841"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/HomePage.ClaPmn7U.syl-v1-1-origin.js": {
+      "bytes": 6390,
+      "sha256": "7cfaa8ec9cee74d23355f60e9cb99856c771a1a7db011dfa90baf52e05327649"
     },
     "sites/immersive-g-com-955afd14/shared/assets/HomePage.ClaPmn7U.syl-v1-1-perfectmenu.js": {
       "bytes": 6410,
@@ -932,6 +956,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/PrevNextButton.B66t4y4U.syl-v1-1-naimahjong.js": {
       "bytes": 2977,
       "sha256": "c330523a5bffd46f20f626637b8fac7f246dc5bc507b0984eb3c2173510c3a2a"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/PrevNextButton.B66t4y4U.syl-v1-1-origin.js": {
+      "bytes": 2969,
+      "sha256": "9cadb712e8cc2d35d7a2a2a2450c42ffec816c1e0973266b3444b91c00e460c9"
     },
     "sites/immersive-g-com-955afd14/shared/assets/PrevNextButton.B66t4y4U.syl-v1-1-perfectmenu.js": {
       "bytes": 2979,
@@ -1101,6 +1129,10 @@
       "bytes": 3184,
       "sha256": "df199c71ad81b5f71f3c93631cb8fd9bfe9d1c01b0b861e506daa23437f654ea"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/ProjectBackstagePage.Bh_iOA_x.syl-v1-1-origin.js": {
+      "bytes": 3176,
+      "sha256": "62b06474195ff054ba655f81ab0bb7f71d96c6834aa8987529d7295ef1b6e4dc"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/ProjectBackstagePage.Bh_iOA_x.syl-v1-1-perfectmenu.js": {
       "bytes": 3186,
       "sha256": "44cc134646652332a4ef5f0a56e31f2bf60fbbdc718d406558930eb6e2cb5253"
@@ -1213,6 +1245,10 @@
       "bytes": 13773,
       "sha256": "d0095b9344861d3ada2c601654a4bc8338963cc8df7d362ee68d06c6ecd7134a"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/ProjectPage.Cv0OM6xq.syl-v1-1-origin.js": {
+      "bytes": 13651,
+      "sha256": "a5574d70ddca0317aef6c5d019794118d0b1420eba72cebdf169362fe8b683d3"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/ProjectPage.Cv0OM6xq.syl-v1-1-perfectmenu.js": {
       "bytes": 13778,
       "sha256": "bdc68907985a4975cbad04f95e3482e64c780126aeaf5567a58ebbfa35ff5912"
@@ -1268,6 +1304,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/asyncData.B6IxwMmT.syl-v1-1-naimahjong.js": {
       "bytes": 2618,
       "sha256": "a4767519d3d81608377403b0bfb07ed2123cd357392f9df6a7fe8d9990338f13"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/asyncData.B6IxwMmT.syl-v1-1-origin.js": {
+      "bytes": 2614,
+      "sha256": "f029d296decec00d722686bcd2f72be4b57cb6c116cae14e5a02f47ca912dd88"
     },
     "sites/immersive-g-com-955afd14/shared/assets/asyncData.B6IxwMmT.syl-v1-1-perfectmenu.js": {
       "bytes": 2619,
@@ -1326,6 +1366,10 @@
       "sha256": "49751e83c2dabf8a8ead01b84ca4a250f0f305b4845f33a0cd4ffe880e409d63"
     },
     "sites/immersive-g-com-955afd14/shared/assets/component-stub.FmFgRqLi.syl-v1-1-naimahjong.js": {
+      "bytes": 33,
+      "sha256": "49751e83c2dabf8a8ead01b84ca4a250f0f305b4845f33a0cd4ffe880e409d63"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/component-stub.FmFgRqLi.syl-v1-1-origin.js": {
       "bytes": 33,
       "sha256": "49751e83c2dabf8a8ead01b84ca4a250f0f305b4845f33a0cd4ffe880e409d63"
     },
@@ -1441,6 +1485,10 @@
       "bytes": 18073,
       "sha256": "4f0638161aa2539cae8b5c9509028921c73a1bca9abd409b33becb0aa33f62ab"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/default.CxpTjDRZ.syl-v1-1-origin.js": {
+      "bytes": 18050,
+      "sha256": "bba523fa4c4ea6b5a4622995595ebb8698f539b2b7f94f910bf9a59842be74e8"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/default.CxpTjDRZ.syl-v1-1-perfectmenu.js": {
       "bytes": 18080,
       "sha256": "c62fdb54c4ce1bb3911a43b7853d6d3e5012e5df2fd7d544fe27cd8aa9d353da"
@@ -1552,6 +1600,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/entry.DyxL_KXi.syl-v1-1-naimahjong.js": {
       "bytes": 2457770,
       "sha256": "85c8711aec3aae837d7b3407aa9711cd09db109377d9eb78a1a550fbcbd9800f"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/entry.DyxL_KXi.syl-v1-1-origin.js": {
+      "bytes": 2454542,
+      "sha256": "aedba0c409e49e144957d3031812a04c01630c01b0303dc65a0b191da47b385f"
     },
     "sites/immersive-g-com-955afd14/shared/assets/entry.DyxL_KXi.syl-v1-1-perfectmenu.js": {
       "bytes": 2457855,
@@ -1905,6 +1957,10 @@
       "bytes": 891,
       "sha256": "ac7fcd13dc29665e18a8c57461c75f662e6e608bc593f07438a6fa16f18a93f8"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/index.C0GRCNhC.syl-v1-1-origin.js": {
+      "bytes": 871,
+      "sha256": "7e443617cb63e6202fb1020b2e8693cb4f048aa9110a22c75037dabd82caba19"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/index.C0GRCNhC.syl-v1-1-perfectmenu.js": {
       "bytes": 896,
       "sha256": "c079db66ae0df2b17633539759c59f2e0af636bc66a01732fafe1b88cabcf148"
@@ -2017,6 +2073,10 @@
       "bytes": 9497,
       "sha256": "4cfe9e3e563c447e19ecda86814a9539bbfdf16c69c23f91ae466e9b8fdb9d70"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/index.CeH_ahVV.syl-v1-1-origin.js": {
+      "bytes": 9469,
+      "sha256": "7ea81147a8f6130da7daa7311a56a360ca8a548efbbd449ae34fdf75474e8915"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/index.CeH_ahVV.syl-v1-1-perfectmenu.js": {
       "bytes": 9504,
       "sha256": "2c122dc4a92d4edf86112799faa84a866266a0da1bbe165a1097b7396c9c0495"
@@ -2077,6 +2137,10 @@
       "bytes": 745,
       "sha256": "0347cadc58703d8b6314b0de8fecf40d7e0a9dcc66546e22cdbcc563ffa8363a"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/index.D4TZz6rT.syl-v1-1-origin.js": {
+      "bytes": 717,
+      "sha256": "cd81de981530d0e3c6366e21fe90bee676d6a6f30a622d258ad13faa07b42577"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/index.D4TZz6rT.syl-v1-1-perfectmenu.js": {
       "bytes": 752,
       "sha256": "e4aecaec4dd6e11b0f1042b078088ea05a4f51ee734d3075785a06520725c2db"
@@ -2132,6 +2196,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/index.D7bwnB0L.syl-v1-1-naimahjong.js": {
       "bytes": 1095,
       "sha256": "8aaf9dfba12226ea6bcda72b8608d79fe24494a8dc689c0f0afeb242623e3c84"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/index.D7bwnB0L.syl-v1-1-origin.js": {
+      "bytes": 1063,
+      "sha256": "89b5adbd39aa75902e71c26cab133d1a978fd7460b9ec26bdb42aa8677688866"
     },
     "sites/immersive-g-com-955afd14/shared/assets/index.D7bwnB0L.syl-v1-1-perfectmenu.js": {
       "bytes": 1103,
@@ -2801,6 +2869,10 @@
       "bytes": 1660,
       "sha256": "8d7cd76d5c16ade9d62297df985c3f6909957783e1a448a169867c76accbb0ab"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/preview.qrRKLGJD.syl-v1-1-origin.js": {
+      "bytes": 1616,
+      "sha256": "e63f095d9ada44b1bbb2a9bec0349dc382dd1f2517c4951bc6578a2cd4743303"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/preview.qrRKLGJD.syl-v1-1-perfectmenu.js": {
       "bytes": 1671,
       "sha256": "7c704456b1c7f2728560119767398141312fb5584452fbffb467ca392e213100"
@@ -2868,6 +2940,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/proto.DuMH9e-J.syl-v1-1-naimahjong.js": {
       "bytes": 289,
       "sha256": "14b5e92afa8da2ae9dca0620282212c2eb18a5508e0e590234cd9624f0d21e0e"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/proto.DuMH9e-J.syl-v1-1-origin.js": {
+      "bytes": 285,
+      "sha256": "233366ad35caae9d53d89ffb1db002012c820a7fd68af524961409e8e81c069f"
     },
     "sites/immersive-g-com-955afd14/shared/assets/proto.DuMH9e-J.syl-v1-1-perfectmenu.js": {
       "bytes": 290,
@@ -2961,6 +3037,10 @@
       "bytes": 867,
       "sha256": "1970c5db108f440528e6d8fd041319462fea506488658e6e089b50d862d8593d"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/sortGeometryVertices-CjfG_b7R.syl-v1-1-origin.js": {
+      "bytes": 867,
+      "sha256": "1970c5db108f440528e6d8fd041319462fea506488658e6e089b50d862d8593d"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/sortGeometryVertices-CjfG_b7R.syl-v1-1-perfectmenu.js": {
       "bytes": 867,
       "sha256": "1970c5db108f440528e6d8fd041319462fea506488658e6e089b50d862d8593d"
@@ -3017,6 +3097,10 @@
       "bytes": 245,
       "sha256": "ef56d504cd8ea3570f61386736d0c28ec3c722940d1b40332c9bd1b21e1c322c"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/useTimeRaf.CEtG5dZ4.syl-v1-1-origin.js": {
+      "bytes": 241,
+      "sha256": "0119e0fe99e5c8ed603c093dc322992ec4602de61a5bb3ce8d7351152db05091"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/useTimeRaf.CEtG5dZ4.syl-v1-1-perfectmenu.js": {
       "bytes": 246,
       "sha256": "a5b36d267bb86aa50679c2bbf08bb10be17895940e74e92d7eb2fb7c757feffd"
@@ -3072,6 +3156,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/vue3-lottie.es.B1QeRuZw.syl-v1-1-naimahjong.js": {
       "bytes": 314201,
       "sha256": "03ac2f1c79c32681088e1c448092a331ea0640d16bdf5557f3b000a2162d2583"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/vue3-lottie.es.B1QeRuZw.syl-v1-1-origin.js": {
+      "bytes": 314197,
+      "sha256": "b7569653430a4f2f76097048ed4412bfb31f9db825d96512b0681c6f3de16f82"
     },
     "sites/immersive-g-com-955afd14/shared/assets/vue3-lottie.es.B1QeRuZw.syl-v1-1-perfectmenu.js": {
       "bytes": 314202,
@@ -5182,53 +5270,53 @@
       "sha256": "308e443a5538ed73e95bc030f69dec9bfa66952f7f8ff759d0d1d773e302f08d"
     },
     "the-studio/awards/index.html": {
-      "bytes": 118003,
-      "sha256": "e791547f811a39a488b0758f1f2c2a9f70c2f25188fb2c22f4bba5803fc4969f"
+      "bytes": 117860,
+      "sha256": "33a095aa6587ec156a625076d45fba01ab32d4b74013d2cfc357c825be70d723"
     },
     "the-studio/clients/_payload.json": {
       "bytes": 987,
       "sha256": "2427c332edf206e4f96706d58acf02ad9ec420faf00782656ff565f7aa064a5c"
     },
     "the-studio/clients/index.html": {
-      "bytes": 118007,
-      "sha256": "40717d9201d8a290795b4019c9a2cc8e88256893df59530ef97a2f7dc3c655a4"
+      "bytes": 117864,
+      "sha256": "e52c7d76f5173667c489263d78dfd4739b31a8321bb9935dfff045da0ba4bfd2"
     },
     "the-studio/contact-us/_payload.json": {
       "bytes": 608,
       "sha256": "b539508fe05afe384e8e6968dd44493a47583bbd8c960f9f6238fc3708074878"
     },
     "the-studio/contact-us/index.html": {
-      "bytes": 118075,
-      "sha256": "a91cb6c4f86e0ba72640b7b9d3baaae52b2b0ed0e97106a42741d54d38b51e47"
+      "bytes": 117932,
+      "sha256": "fb2ffc4c28ffe0a4aaee31fd72e7bf5e0d1d06d965b848312d903a97b7a38013"
     },
     "the-studio/index.html": {
-      "bytes": 118285,
-      "sha256": "48a66f6df33eaa9c5053635b53a30b8669ff10a4bc2286bbba1b5165aed6b802"
+      "bytes": 118142,
+      "sha256": "b7097322ff8f706fdd0ff59e4135cd414c9e205eeeff0f82e5b26d7d50be6e8d"
     },
     "the-studio/our-approach/_payload.json": {
       "bytes": 526,
       "sha256": "54fcc337c0a095dc2c3299fb1a571100a9601f205df01a83002803610fa6cb31"
     },
     "the-studio/our-approach/index.html": {
-      "bytes": 118063,
-      "sha256": "fe3c530762a558924f6228eab954b3204d7fdeb62fec962b2ff9e4f3926c9d0b"
+      "bytes": 117920,
+      "sha256": "b585dd09224172bc2ea862ec8280fe3e892576866c82af11fffcd2c804c56eb2"
     },
     "the-studio/services/_payload.json": {
       "bytes": 3615,
       "sha256": "b88a2ab0c6aa5397345b2e2cede874c1cd298a178f61c8c57950cb58581d3b05"
     },
     "the-studio/services/index.html": {
-      "bytes": 118027,
-      "sha256": "25089ad2a5dd09a71e44cb41d6c4b1866d0123d0ae09244d80fc890e2d864a8c"
+      "bytes": 117884,
+      "sha256": "6cd1d24d653bb535f76c874a0ccef2bd12adcab66882b5b7b2765fa0160b4ff1"
     },
     "the-studio/the-studio/_payload.json": {
       "bytes": 1414,
       "sha256": "273e6dcdcba4035adc5aa146670aef7e5a63d0b333af997c444fb1833afeaeca"
     },
     "the-studio/the-studio/index.html": {
-      "bytes": 118045,
-      "sha256": "0f630e02a24d889473bceb913c29834387871ddfae5aa24220937ba1cce02aab"
+      "bytes": 117902,
+      "sha256": "52e5b33b1ec6f1d62c155a364581c365554655400d313e13d551540294f5cb5c"
     }
   },
-  "bytes": 217752186
+  "bytes": 220622638
 }

@@ -425,14 +425,16 @@ def typefaces(documents):
 def record(names):
     """Put the pages and their assets on the public whitelist. Nothing is taken off it: pages already open
     may still ask for the previous fonts and icons, which are immutable."""
-    for manifest_name, wanted in (("runtime-manifest.json", names),
-                                  ("origin-asset-manifest.json", [name for name in names if name.startswith(SHARED)])):
+    runtime = json.loads((ROOT / "runtime-manifest.json").read_text(encoding="utf-8"))
+    for name in names:
+        data = (ROOT / name).read_bytes()
+        runtime["files"][name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    runtime["files"] = dict(sorted(runtime["files"].items()))
+    # All shared files now come from the same release, including retained versions.
+    origin = {"files": {name: entry for name, entry in runtime["files"].items()
+                        if name.startswith(SHARED + "/")}}
+    for manifest_name, manifest in (("runtime-manifest.json", runtime), ("origin-asset-manifest.json", origin)):
         path = ROOT / manifest_name
-        manifest = json.loads(path.read_text(encoding="utf-8"))
-        for name in wanted:
-            data = (ROOT / name).read_bytes()
-            manifest["files"][name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
-        manifest["files"] = dict(sorted(manifest["files"].items()))
         manifest["bytes"] = sum(entry["bytes"] for entry in manifest["files"].values())
         path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f'{manifest_name}  {len(manifest["files"]):,} files  {manifest["bytes"]:,} bytes')
