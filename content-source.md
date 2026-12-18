@@ -108,12 +108,12 @@ ShouYuLove
 地址：[进入思贤牌](https://shouyulove.cn/sixiancard/)
 设计者：黄雨琦
 
-#### 奶家麻将
+#### 故事接龙
 
-玩奶麻需要经常点击屏幕，有助于锻炼手指灵活性，可以提高手语能力。
+按手型卡片接龙编故事，点开卡片还能查词汇提示。
 
-地址：[进入奶家麻将](https://shouyulove.cn/NaiMahjong/)
-设计者：王宁静
+地址：[进入故事接龙](https://shouyulove.cn/storychain/)
+设计者：黄雨琦
 
 #### 飞手传书
 
@@ -202,6 +202,14 @@ ShouYuLove
 
 地址：pkuknow.cn/thu
 设计者：涂增基
+
+#### 奶家麻将
+
+玩奶麻需要经常点击屏幕，有助于锻炼手指灵活性，可以提高手语能力。
+
+地址：[进入奶家麻将](https://shouyulove.cn/NaiMahjong/)
+设计者：王宁静
+作品集署名：显示
 
 ### 心创组
 

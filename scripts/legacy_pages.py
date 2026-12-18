@@ -39,6 +39,7 @@ CDN = r"(?:https://assets\.shouyulove\.cn/v/[^/\"\\]+)?"
 SQUARE_URL = re.compile(CDN + r"/" + re.escape(SHARED) + r"/shouyulove/([a-z0-9-]+?)-square\.[A-Za-z0-9._-]+?\.png")
 BRAND_URL = re.compile(CDN + r"/" + re.escape(SHARED) + r"/shouyulove/(favicon|apple-touch-icon|home-icon-192|home-icon-512|works-manifest)\.[A-Za-z0-9._-]+?\.(?:png|json)")
 BRIDGE_URL = re.compile(CDN + r"/" + re.escape(SHARED) + r"/local-bridge\.[A-Za-z0-9._-]+?\.js")
+NUXT_DATA = re.compile(r'(<script\b[^>]*\bid="__NUXT_DATA__"[^>]*>)(.*?)(</script>)', re.S)
 
 
 def named(stem, data, suffix):
@@ -96,6 +97,26 @@ def write(name, data):
     return name
 
 
+def update_categories(payload, categories):
+    """Nuxt stores field values by index. Never replace a category name across the whole page."""
+    values = json.loads(payload)
+    edits = {}
+    for item in values:
+        if not isinstance(item, dict) or "projectType" not in item or "slug" not in item:
+            continue
+        slot = item["projectType"]
+        category = categories.get(values[item["slug"]], values[slot])
+        if slot in edits and edits[slot] != category:
+            # A shared value can no longer represent both works.
+            item["projectType"] = len(values)
+            values.append(category)
+        else:
+            edits[slot] = category
+    for slot, category in edits.items():
+        values[slot] = category
+    return json.dumps(values, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
 def refresh(content, masters, routes, files):
     """Rewrite the old pages. `masters` maps a work to its printed drawing; `routes` and `files` come from the
     runtime manifest. Returns every file written or edited."""
@@ -117,12 +138,15 @@ def refresh(content, masters, routes, files):
     bridge = json.loads((ROOT / bridge_name).read_text(encoding="utf-8").split("=", 1)[1].rstrip(";\n"))
 
     # What the old pages say about each work, and what the source says now.
+    categories = {project["id"]: project["category"] for project in content["projects"]}
+    for item in [*bridge.values(), *bridge[""]["blocks"]]:
+        if "projectType" in item and item.get("slug") in categories:
+            item["projectType"] = categories[item["slug"]]
     changes = {}
     for project in content["projects"]:
         page = bridge.get("projects/" + project["id"])
         if page is None:  # works added after the old runtime was frozen have no /projects/<id>/ page
             continue
-        changes[page["projectType"]] = project["category"]
         said = next(block["text2"] for block in page["blocks"] if block.get("type") == "text").split("\n", 1)[0]
         changes[said] = project["description"]
     changes = {old: new for old, new in changes.items() if old != new}
@@ -140,6 +164,10 @@ def refresh(content, masters, routes, files):
     written.append(bridge_address)
     for name, document in documents.items():
         updated = BRIDGE_URL.sub("/" + bridge_address, rewrite(document))
+        if name.endswith("_payload.json"):
+            updated = update_categories(updated, categories)
+        else:
+            updated = NUXT_DATA.sub(lambda m: m[1] + update_categories(m[2], categories) + m[3], updated)
         if updated != document:
             (ROOT / name).write_text(updated, encoding="utf-8")
             written.append(name)

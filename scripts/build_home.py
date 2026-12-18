@@ -23,7 +23,6 @@ import io
 import json
 import html
 import re
-import shutil
 import string
 from pathlib import Path
 
@@ -36,7 +35,7 @@ from fontTools.varLib import instancer
 import icon_riso
 import legacy_pages
 import sketch
-from content_source import source_path
+from content_source import source_path, sync_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_CONTENT = ROOT / "scripts/build_content.py"
@@ -71,6 +70,7 @@ ICON_SETS = {
     "codenames": "20261124-sign-games", "snowleopard": "20261124-sign-games", "skull": "20261125-skull",
     "perfectmenu": "20261125-perfectmenu", "naimahjong": "20261127-naimahjong-tile", "xiaoai-warm-cabin": "20261126-xiaoai-warm-cabin",
     "shouyu-shitingshuo": "20261127-shouyu-shitingshuo", "sixiancard": "20261212-sixiancard",
+    "storychain": "20261218-storychain",
 }
 ICON_SIZE = 320
 ICP_RECORD = "京ICP备2026010742号-3"
@@ -446,7 +446,8 @@ def main():
     parser.add_argument("--site", action="store_true", help="write the site's own pages and update the runtime manifests")
     arguments = parser.parse_args()
     parse_content, constants = shared_build()
-    content = parse_content()
+    source = source_path(ROOT).read_text(encoding="utf-8")
+    content = parse_content(source)
     pages = {"index.html": home_page(content, constants), "portfolio/index.html": portfolio_page(content, constants)}
     for name, document in pages.items():
         missing = uncovered(document)
@@ -459,6 +460,9 @@ def main():
         (ASSETS / address.removeprefix("assets/")).write_bytes(data)
         assets.append(address)
     pages = {name: document.replace(FONT_SLOT, faces) for name, document in pages.items()}
+    # The click collector accepts only the IDs listed in this release's catalog.
+    pages["portfolio/projects.json"] = json.dumps(
+        {p["id"]: p["title"] for p in content["projects"]}, ensure_ascii=False, indent=2) + "\n"
     for address, data in legacy_pages.brand().values():
         legacy_pages.write(address, data)
     out = ROOT if arguments.site else arguments.out.resolve()
@@ -475,8 +479,8 @@ def main():
         older = legacy_pages.refresh(content, masters, manifest["routes"], manifest["files"])
         print(f"{len(older)} files written or edited for the older pages")
         record([*pages, *(f"{SHARED}/{address}" for address in assets), *older])
+        sync_snapshot(ROOT, source)
         return
-    shutil.copyfile(ROOT / "portfolio/projects.json", out / "portfolio/projects.json")
     for name, target in [("assets", ASSETS), ("sites", ROOT / "sites")]:
         link = out / name
         if not link.exists() and not link.is_symlink():

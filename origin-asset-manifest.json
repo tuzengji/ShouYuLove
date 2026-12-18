@@ -2344,6 +2344,10 @@
       "bytes": 33924,
       "sha256": "ee4c8ee9fb035a09edbd179855bd8948af24f470ad76185bbe8626e5b0326eb4"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/next-icon-storychain.a910c93301.webp": {
+      "bytes": 34942,
+      "sha256": "a910c933013dbfb230b097f524c946144afadd52f21d4fa45d1bad64b354975d"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/next-icon-xiaoai-warm-cabin.5f16d27115.webp": {
       "bytes": 26088,
       "sha256": "5f16d27115dae6ebff7f978952c4279c71dea9cefc90c0b3ca4285415360a98b"
@@ -2396,6 +2400,10 @@
       "bytes": 93960,
       "sha256": "3bede3bfd12dd4ae6a187b6f4b2bb8f239f86efd9676325be7af2b3d59e323ef"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/next-sylsans.ce0719c173.woff2": {
+      "bytes": 98500,
+      "sha256": "d9828b6d3408b202ab647950d8d893b21e151fd4bf58d257be813c46011a46e8"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsans.fd1afa4097.woff2": {
       "bytes": 88392,
       "sha256": "4622acaeecc6508775bf1f29846f2c1ec58ef5cbd3ff0317d3d5ef4538f731cb"
@@ -2423,6 +2431,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.36f2c988fb.woff2": {
       "bytes": 125668,
       "sha256": "9250587a4e7dd4af3b9b3cd3c9ec94f30995bf339cca4879d928fb24170b5e60"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.574ef40a3d.woff2": {
+      "bytes": 131312,
+      "sha256": "ee065f5d1d4a166aa4b440fbcf60a2b589947ef68f746c8993482b3cad7550c0"
     },
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.8b9c81b6dc.woff2": {
       "bytes": 122336,
@@ -3027,6 +3039,10 @@
     "sites/immersive-g-com-955afd14/shared/local-bridge.58c74760b6.js": {
       "bytes": 47022,
       "sha256": "58c74760b645ca3de530ee74e292dbb0e86dc218b8f5c17cfd78aa00478c93ca"
+    },
+    "sites/immersive-g-com-955afd14/shared/local-bridge.5ca3c44586.js": {
+      "bytes": 47022,
+      "sha256": "5ca3c4458675fe03717e4adef00fd2921c67fb552ea70db04fc9930c39064f41"
     },
     "sites/immersive-g-com-955afd14/shared/local-bridge.e23b70a3e6.js": {
       "bytes": 47022,
@@ -4985,5 +5001,5 @@
       "sha256": "cb006420cdbefb6b4e1a119e06bfa0ab293a8752365f92a79d1d152f5cf0f425"
     }
   },
-  "bytes": 215560011
+  "bytes": 215871787
 }

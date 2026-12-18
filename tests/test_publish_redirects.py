@@ -1,4 +1,6 @@
 """A reload can briefly route new connections through an old Nginx worker."""
+from contextlib import nullcontext
+import gzip
 import importlib.util
 from pathlib import Path
 import tempfile
@@ -16,6 +18,24 @@ def connection(location):
     client = Mock()
     client.getresponse.return_value = response
     return client
+
+
+class PageProbeTests(unittest.TestCase):
+    def test_probe_reads_verified_content_with_or_without_gzip(self):
+        content = b"<html>Complete page</html>"
+        for headers, body in [({}, content), ({"Content-Encoding": "gzip"}, gzip.compress(content))]:
+            response = Mock(status=200, headers=headers)
+            response.read.return_value = body
+            with patch.object(publisher.urllib.request, "urlopen", return_value=nullcontext(response)) as get:
+                self.assertEqual(publisher.get("/portfolio/"), (200, content))
+                self.assertEqual(get.call_args.args[0].get_header("Accept-encoding"), "gzip")
+
+    def test_truncated_gzip_is_rejected(self):
+        response = Mock(status=200, headers={"Content-Encoding": "gzip"})
+        response.read.return_value = gzip.compress(b"page")[:-4]
+        with patch.object(publisher.urllib.request, "urlopen", return_value=nullcontext(response)):
+            with self.assertRaises(EOFError):
+                publisher.get("/dict/entries")
 
 
 class ExternalRedirectReadinessTests(unittest.TestCase):

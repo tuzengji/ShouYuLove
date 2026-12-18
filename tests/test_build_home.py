@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 import unittest
@@ -9,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_home
 import icon_riso
 import icon_style
+import legacy_pages
 import sketch
 
 
@@ -51,6 +53,21 @@ class NextPagesTest(unittest.TestCase):
         for hook in ['<main id="portfolio">', 'id="syl-home-shortcut"', "/assets/home-shortcut.", "/assets/portfolio-clicks.",
                      'class="portfolio-header wrap"', '<a href="/">']:
             self.assertIn(hook, self.portfolio)
+
+    def test_click_catalog_covers_the_published_projects(self):
+        catalog = json.loads((ROOT / "portfolio/projects.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog, {p["id"]: p["title"] for p in self.content["projects"]})
+
+    def test_moving_one_project_preserves_its_former_peers(self):
+        categories = {p["id"]: p["category"] for p in self.content["projects"]}
+        source = [{"slug": 2, "projectType": 4}, {"slug": 3, "projectType": 4},
+                  "skull", "naimahjong", "手语游戏"]
+        data = json.loads(legacy_pages.update_categories(json.dumps(source), categories))
+        self.assertEqual([data[item["projectType"]] for item in data[:2]], ["手语游戏", "其他作品"])
+        for name in ("skull", "naimahjong"):
+            payload = json.loads((ROOT / "projects" / name / "_payload.json").read_text(encoding="utf-8"))
+            entries = [item for item in payload if isinstance(item, dict) and "projectType" in item]
+            self.assertEqual([payload[item["projectType"]] for item in entries], [categories[name]])
 
     def test_copy_comes_from_the_source(self):
         text = re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", "", self.home, flags=re.S))

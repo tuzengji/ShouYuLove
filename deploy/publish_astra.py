@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import fcntl
+import gzip
 import hashlib
 from http.client import HTTPConnection
 import json
@@ -54,10 +55,14 @@ def switch(home, release):
 def get(path):
     request = urllib.request.Request("http://127.0.0.1" + path,
                                      headers={"Host": "shouyulove.cn", "User-Agent": "ShouYuLove-QA",
-                                              "Accept": "text/html"})
+                                              "Accept": "text/html", "Accept-Encoding": "gzip"})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            return response.status, response.read()
+            body = response.read()
+            # Hash the full original document, including when a subsite redirects to HTTPS.
+            if response.headers.get("Content-Encoding", "").lower() == "gzip":
+                body = gzip.decompress(body)
+            return response.status, body
     except urllib.error.HTTPError as error:
         return error.code, error.read()
 

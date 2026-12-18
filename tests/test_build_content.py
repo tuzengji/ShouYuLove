@@ -101,7 +101,7 @@ class LoaderBatchTests(unittest.TestCase):
     def test_project_ids_survive_insertions_and_reordering(self):
         text = (SOURCE.parents[1] / "content-source.md").read_text()
         projects = self.builder.parse_content(text)["projects"]
-        self.assertEqual(len(projects), 26)
+        self.assertEqual(len(projects), 27)
         by_id = {p["id"]: p for p in projects}
         core_ids = [p["id"] for p in projects if p["category"] == "核心创意"]
         self.assertEqual(len(core_ids), 7)
@@ -113,7 +113,10 @@ class LoaderBatchTests(unittest.TestCase):
         self.assertEqual(by_id["shouyu-shitingshuo"]["designers"], "李昌昊")
         self.assertEqual(by_id["shouyu-shitingshuo"]["category"], "核心创意")
         games_ids = [p["id"] for p in projects if p["category"] == "手语游戏"]
-        self.assertEqual(games_ids[:5], ["signplay", "skull", "perfectmenu", "sixiancard", "naimahjong"])
+        self.assertEqual(len(games_ids), 12)
+        self.assertEqual(games_ids[:5], ["signplay", "skull", "perfectmenu", "sixiancard", "storychain"])
+        self.assertEqual(by_id["storychain"]["url"], "https://shouyulove.cn/storychain/")
+        self.assertEqual(by_id["storychain"]["designers"], "黄雨琦")
         self.assertEqual(by_id["perfectmenu"]["title"], "完美一餐 & 几个菜啊")
         self.assertEqual(by_id["sixiancard"]["url"], "https://shouyulove.cn/sixiancard/")
         self.assertEqual(by_id["sixiancard"]["designers"], "黄雨琦")
@@ -125,7 +128,10 @@ class LoaderBatchTests(unittest.TestCase):
         self.assertEqual(by_id["perfectmenu"]["category"], "手语游戏")
         self.assertEqual(by_id["naimahjong"]["url"], "https://shouyulove.cn/NaiMahjong/")
         self.assertEqual(by_id["naimahjong"]["designers"], "王宁静")
-        self.assertEqual(by_id["naimahjong"]["category"], "手语游戏")
+        other_ids = [p["id"] for p in projects if p["category"] == "其他作品"]
+        self.assertEqual(len(other_ids), 5)
+        self.assertEqual(other_ids[-1], "naimahjong")
+        self.assertTrue(by_id["naimahjong"]["show_portfolio_credit"])
         self.assertEqual(by_id["shouxiaoyu"]["url"], "https://shouyulove.cn/shouxiaoyu/")
         self.assertEqual(by_id["shouxiaoyu"]["designers"], "涂增基")
         self.assertEqual(by_id["shouxiaoyu"]["category"], "核心创意")
