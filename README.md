@@ -2,14 +2,16 @@
 
 [以手予爱](https://shouyulove.cn/) 是北京大学学生爱心社手语分社心创组的介绍主页与作品导航，首页 `/` 与作品集 `/portfolio/` 是由 `scripts/build_home.py` 生成的二维手绘风轻量页面；`/the-studio/` 与 `/projects/<id>/` 仍是 Astra/Nuxt、GSAP 和 WebGL 的旧运行层。
 
-## 当前运行概览（2026-12-18）
+## 当前运行概览（2026-12-19）
 
-- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261218T094113Z-astra-home`（上一版本 `20261213T150948Z-astra-home`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **1,320 个运行文件、34 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `220,936,115` 字节。
-- 共 27 个作品，分为核心创意 7 项、手语游戏 12 项、心创组 3 项、其他作品 5 项。正文和入口来自绑定原稿，公开副本为 `content-source.md`。
+- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261219T044256Z-astra-home`（上一版本 `20261218T094113Z-astra-home`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **1,323 个运行文件、34 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `221,204,222` 字节。
+- 共 28 个作品，分为核心创意 8 项、手语游戏 13 项、心创组 3 项、其他作品 4 项。正文和入口来自绑定原稿，公开副本为 `content-source.md`。
 - **静态资源**全部由主站 ECS 同域提供，包含 32 个旧页面使用的图片、音频和三维资源。[源站清单](origin-asset-manifest.json) 覆盖所有共享文件。旧 CDN 与 OSS 的发布记录见[迁移记录](docs/cdn-oss.md)。
 - **说明文档索引**：[当前运维状态](docs/operations-current.md) 汇总服务器职责与近期全部上线变更；[作品集维护说明](docs/portfolio-maintenance.md) 记录目录排版、图标、字体与多入口按钮约定；[迁移与维护](迁移与维护.md) 说明服务与数据边界；[部署说明](deploy/README.md) 说明白名单发布与回滚流程；[验证记录](VALIDATION.md) 归档各版本验收证据。
 
 ## 近期重要更新
+
+- 2026-12-19 在「核心创意」的手小语前加入朱星晔设计的[手语分社族谱](https://shouyulove.cn/tree/#year)。[奶家麻将](https://shouyulove.cn/NaiMahjong/)移回「手语游戏」，紧接故事接龙。
 
 - 2026-12-18 收录黄雨琦设计的[故事接龙](https://shouyulove.cn/storychain/)。奶家麻将移至「其他作品」末尾，保留原署名。首页、作品集和点击目录现在一起构建。
 

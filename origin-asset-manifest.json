@@ -2348,6 +2348,10 @@
       "bytes": 34942,
       "sha256": "a910c933013dbfb230b097f524c946144afadd52f21d4fa45d1bad64b354975d"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/next-icon-tree.ebd5b4d309.webp": {
+      "bytes": 35268,
+      "sha256": "ebd5b4d309711baba42c46f0922b20aeecdb47b029d37da9862dc0e1d8d609ce"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/next-icon-xiaoai-warm-cabin.5f16d27115.webp": {
       "bytes": 26088,
       "sha256": "5f16d27115dae6ebff7f978952c4279c71dea9cefc90c0b3ca4285415360a98b"
@@ -2392,6 +2396,10 @@
       "bytes": 90572,
       "sha256": "5d0a1e91f6c2f758fb29716c201213bbd9259404857a8e0c3f5687aa2fbd4fc1"
     },
+    "sites/immersive-g-com-955afd14/shared/assets/next-sylsans.6f271cf545.woff2": {
+      "bytes": 99160,
+      "sha256": "8af6215288fd5a29e178f6abca9112b8694145e717f0a016ace85c649bb23d40"
+    },
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsans.80b9ec3fe3.woff2": {
       "bytes": 88284,
       "sha256": "9edc49ec14a9dfbbd33f2647f1be71ae941357b2d643b9ab4fcd94e1c01cc9ab"
@@ -2423,6 +2431,10 @@
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.1df1cb0401.woff2": {
       "bytes": 130432,
       "sha256": "69e1346bd51440bb67929ad92a7c74be1835b473ad29a6b2823d5c51aee074b6"
+    },
+    "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.250567bb25.woff2": {
+      "bytes": 132060,
+      "sha256": "6441c1a3d9a1b780b6e7e28ce28a350c83b074d644f09c1a27777688cd5c91dd"
     },
     "sites/immersive-g-com-955afd14/shared/assets/next-sylsong.2d4d4ccefa.woff2": {
       "bytes": 129588,
@@ -5001,5 +5013,5 @@
       "sha256": "cb006420cdbefb6b4e1a119e06bfa0ab293a8752365f92a79d1d152f5cf0f425"
     }
   },
-  "bytes": 215871787
+  "bytes": 216138275
 }

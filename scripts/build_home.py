@@ -70,7 +70,7 @@ ICON_SETS = {
     "codenames": "20261124-sign-games", "snowleopard": "20261124-sign-games", "skull": "20261125-skull",
     "perfectmenu": "20261125-perfectmenu", "naimahjong": "20261127-naimahjong-tile", "xiaoai-warm-cabin": "20261126-xiaoai-warm-cabin",
     "shouyu-shitingshuo": "20261127-shouyu-shitingshuo", "sixiancard": "20261212-sixiancard",
-    "storychain": "20261218-storychain",
+    "storychain": "20261218-storychain", "tree": "20261219-tree",
 }
 ICON_SIZE = 320
 ICP_RECORD = "京ICP备2026010742号-3"

@@ -101,20 +101,23 @@ class LoaderBatchTests(unittest.TestCase):
     def test_project_ids_survive_insertions_and_reordering(self):
         text = (SOURCE.parents[1] / "content-source.md").read_text()
         projects = self.builder.parse_content(text)["projects"]
-        self.assertEqual(len(projects), 27)
+        self.assertEqual(len(projects), 28)
         by_id = {p["id"]: p for p in projects}
         core_ids = [p["id"] for p in projects if p["category"] == "核心创意"]
-        self.assertEqual(len(core_ids), 7)
-        self.assertEqual(core_ids[:5], ["signtrace", "dictionary", "xiaoai-warm-cabin", "shouyu-shitingshuo", "shouxiaoyu"])
+        self.assertEqual(len(core_ids), 8)
+        self.assertEqual(core_ids[:6], ["signtrace", "dictionary", "xiaoai-warm-cabin", "shouyu-shitingshuo", "tree", "shouxiaoyu"])
         self.assertEqual(by_id["xiaoai-warm-cabin"]["url"], "https://shouyulove.cn/XiaoAi-Warm-Cabin/")
         self.assertEqual(by_id["xiaoai-warm-cabin"]["designers"], "黄庭逸")
         self.assertEqual(by_id["xiaoai-warm-cabin"]["category"], "核心创意")
         self.assertEqual(by_id["shouyu-shitingshuo"]["url"], "https://shouyulove.cn/shouyu-shitingshuo/")
         self.assertEqual(by_id["shouyu-shitingshuo"]["designers"], "李昌昊")
         self.assertEqual(by_id["shouyu-shitingshuo"]["category"], "核心创意")
+        self.assertEqual(by_id["tree"]["title"], "手语分社族谱")
+        self.assertEqual(by_id["tree"]["url"], "https://shouyulove.cn/tree/#year")
+        self.assertEqual(by_id["tree"]["designers"], "朱星晔")
         games_ids = [p["id"] for p in projects if p["category"] == "手语游戏"]
-        self.assertEqual(len(games_ids), 12)
-        self.assertEqual(games_ids[:5], ["signplay", "skull", "perfectmenu", "sixiancard", "storychain"])
+        self.assertEqual(len(games_ids), 13)
+        self.assertEqual(games_ids[:6], ["signplay", "skull", "perfectmenu", "sixiancard", "storychain", "naimahjong"])
         self.assertEqual(by_id["storychain"]["url"], "https://shouyulove.cn/storychain/")
         self.assertEqual(by_id["storychain"]["designers"], "黄雨琦")
         self.assertEqual(by_id["perfectmenu"]["title"], "完美一餐 & 几个菜啊")
@@ -129,9 +132,8 @@ class LoaderBatchTests(unittest.TestCase):
         self.assertEqual(by_id["naimahjong"]["url"], "https://shouyulove.cn/NaiMahjong/")
         self.assertEqual(by_id["naimahjong"]["designers"], "王宁静")
         other_ids = [p["id"] for p in projects if p["category"] == "其他作品"]
-        self.assertEqual(len(other_ids), 5)
-        self.assertEqual(other_ids[-1], "naimahjong")
-        self.assertTrue(by_id["naimahjong"]["show_portfolio_credit"])
+        self.assertEqual(len(other_ids), 4)
+        self.assertNotIn("naimahjong", other_ids)
         self.assertEqual(by_id["shouxiaoyu"]["url"], "https://shouyulove.cn/shouxiaoyu/")
         self.assertEqual(by_id["shouxiaoyu"]["designers"], "涂增基")
         self.assertEqual(by_id["shouxiaoyu"]["category"], "核心创意")

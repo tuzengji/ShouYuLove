@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">手语分社族谱 · 从书页间长出的爱心树</title>
+  <g stroke="#4b5d54" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 186 V84 M128 156 Q115 131 85 115 M128 139 Q145 111 176 99" fill="none"/>
+    <path d="M96 123 C57 136 32 113 29 76 C66 70 94 84 96 123 Z" fill="#aec2b1"/>
+    <path d="M162 111 C162 73 190 54 226 57 C226 96 201 119 162 111 Z" fill="#aec2b1"/>
+    <path d="M128 86 C113 76 90 61 90 43 C90 24 110 16 128 35 C146 16 166 24 166 43 C166 60 145 76 128 86 Z" fill="#c9a2a4" stroke-width="12"/>
+    <path d="M34 157 Q85 146 128 179 Q171 146 222 157 V210 Q173 200 128 232 Q83 200 34 210 Z" fill="#ece2cf"/>
+    <path d="M128 179 V232" fill="none" stroke-width="11"/>
+  </g>
+</svg>

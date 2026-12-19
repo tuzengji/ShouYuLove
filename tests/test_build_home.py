@@ -4,6 +4,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -34,6 +36,21 @@ class NextPagesTest(unittest.TestCase):
         positions = [self.home.index(f'<span class="scribbled">{category}<') for category in build_home.HOME_ORDER]
         self.assertEqual(positions, sorted(positions))
 
+    def test_project_neighbors_and_credits_on_both_pages(self):
+        for document in (self.home, self.portfolio):
+            page = BeautifulSoup(document, "html.parser")
+            for category, ids, project, designer in (
+                ("核心创意", ["tree", "shouxiaoyu"], "tree", "朱星晔"),
+                ("手语游戏", ["storychain", "naimahjong"], "naimahjong", "王宁静"),
+            ):
+                heading, = page.select("#work-" + project)
+                section = heading.find_parent("section")
+                self.assertEqual(section.select_one(".scribbled").get_text(), category)
+                works = [item["id"].removeprefix("work-") for item in section.select("h3[id]")]
+                first = works.index(ids[0])
+                self.assertEqual(works[first:first + 2], ids)
+                self.assertEqual(heading.find_parent("li").select_one(".tile-by").get_text(), "设计者：" + designer)
+
     def test_portfolio_follows_the_source_order_and_credit_rules(self):
         positions = [self.portfolio.index(f'<span class="scribbled">{category}<') for category in self.content["portfolio"]["order"]]
         self.assertEqual(positions, sorted(positions))
@@ -62,8 +79,12 @@ class NextPagesTest(unittest.TestCase):
         categories = {p["id"]: p["category"] for p in self.content["projects"]}
         source = [{"slug": 2, "projectType": 4}, {"slug": 3, "projectType": 4},
                   "skull", "naimahjong", "手语游戏"]
-        data = json.loads(legacy_pages.update_categories(json.dumps(source), categories))
+        # Exercise a split even if both works currently belong to the same category.
+        moved = {**categories, "naimahjong": "其他作品"}
+        data = json.loads(legacy_pages.update_categories(json.dumps(source), moved))
         self.assertEqual([data[item["projectType"]] for item in data[:2]], ["手语游戏", "其他作品"])
+        restored = json.loads(legacy_pages.update_categories(json.dumps(data), categories))
+        self.assertEqual([restored[item["projectType"]] for item in restored[:2]], ["手语游戏", "手语游戏"])
         for name in ("skull", "naimahjong"):
             payload = json.loads((ROOT / "projects" / name / "_payload.json").read_text(encoding="utf-8"))
             entries = [item for item in payload if isinstance(item, dict) and "projectType" in item]

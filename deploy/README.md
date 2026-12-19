@@ -1,8 +1,8 @@
 # 主站运行白名单与发布约定
 
-## 当前发布基线（2026-12-18）
+## 当前发布基线（2026-12-19）
 
-- **当前线上版本**：`20261218T094113Z-astra-home`（上一版本 `20261213T150948Z-astra-home`），共 **1,320 个运行文件、34 条页面路由、5 个相对链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` → `https://39.96.206.228/`），总计 `220,936,115` 字节。2026-12-12 首页加了留言板：`deploy/nginx-home.locations.conf` 多引入一个片段 `/etc/nginx/snippets/shouyulove-feedback.conf`（由 `deploy/feedback/install.py` 安装，须先于带这一行的首页片段装好，否则 `nginx -t` 不过、发布脚本会回滚）。
+- **当前线上版本**：`20261219T044256Z-astra-home`（上一版本 `20261218T094113Z-astra-home`），共 **1,323 个运行文件、34 条页面路由、5 个相对链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` → `https://39.96.206.228/`），总计 `221,204,222` 字节。2026-12-12 首页加了留言板：`deploy/nginx-home.locations.conf` 多引入一个片段 `/etc/nginx/snippets/shouyulove-feedback.conf`（由 `deploy/feedback/install.py` 安装，须先于带这一行的首页片段装好，否则 `nginx -t` 不过、发布脚本会回滚）。
 - **2026-11-27 首页改版**：首页 `/` 与作品集 `/portfolio/` 整体换成由 `scripts/build_home.py --site` 生成的二维手绘风页面（各一个 HTML 文件），新增 `/assets/next-*` 下的字体子集与 25 个图标，Nginx 路由片段与其余 1,090 个文件未变；随后按用户要求把十条较长的作品简介改成一句短话（`20261127T095945Z-astra-home`，文案变化后重新生成 2 个字体子集），再把全部矢量作品图标换成同色描边（`20261127T102847Z-astra-home`，新增 23 个图标文件，旧图标文件保留），随后调亮图标颜色、把「心创组内部使用」改名为「心创组」、调整首屏字号与愿景段落对齐，并用 `scripts/legacy_pages.py` 统一旧页面的方形图、主站标识图标、分类名与简介（`20261127T104339Z-astra-home`）；发布前必须最后运行一次 `build_home.py --site`，否则旧版首页和作品集会被重新发布。上一轮变更：在「核心创意」第 4 位接入「手语视听说」（`https://shouyulove.cn/shouyu-shitingshuo/`，设计者李昌昊），按以手予爱家族风格设计柔和彩色视频台词与对话泡图标（`project-logos/20261127-shouyu-shitingshuo/`，同步补齐子站标签页与桌面图标），完整重建覆盖 625 字的中文字体与双套 WebGL MSDF 图集（`syl-v1-1-shitingshuo`），保留全部旧版不可变资源。详见 [当前运维状态](../docs/operations-current.md)。
 - **静态资源与子站隔离**：
   - 静态资源、音频和三维文件均由 ECS 提供，所有共享文件列在 `origin-asset-manifest.json`。发布前执行 `python3 -B -m unittest discover -s tests -p test_origin_assets.py` 检查入口及其依赖。旧发布记录见[同域迁移](../docs/cdn-oss.md)。
@@ -23,6 +23,7 @@
 
 | 日期 | 主站发布版本 | 文件 / 路由 / 规模 | 核心变更 |
 | --- | --- | --- | --- |
+| 2026-12-19 | `20261219T044256Z-astra-home` | 1,323 文件 / 34 路由 / `221,204,222` B | 核心创意收录手语分社族谱。奶家麻将回到手语游戏，紧接故事接龙。 |
 | 2026-12-18 | `20261218T094113Z-astra-home` | 1,320 文件 / 34 路由 / `220,936,115` B | 收录故事接龙，奶家麻将移至其他作品。同步点击目录、套印图标、字体与旧页面分类。 |
 | 2026-12-13 | `20261213T150948Z-astra-home` | 1,316 文件 / 34 路由 / `220,622,638` B | 32 个旧页及目录跳转页去掉 CDN 引用，新增 22 个版本化脚本。源站与首页配置未变，发布记录在 `/opt/shouyulove-maintenance/20261213-origin-assets/`。 |
 | 2026-12-12 | `20261212T125702Z-astra-home` | 1,294 文件 / 34 路由 / `217,752,186` B | 新增作品「思贤牌」（`/sixiancard/`，设计者黄雨琦）；换首页与作品集两个 HTML，新增它的图标和 2 个字体子集。发布包在 `/opt/shouyulove-maintenance/20261212-home-sixiancard/stage/`，发布后删去 `20261204T082119Z` |

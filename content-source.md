@@ -55,6 +55,13 @@ ShouYuLove
 地址：[进入手语视听说](https://shouyulove.cn/shouyu-shitingshuo/)  
 设计者：李昌昊
 
+#### 手语分社族谱
+
+查看历届骨干、历年小团和社员之间的关系。
+
+地址：[进入手语分社族谱](https://shouyulove.cn/tree/#year)
+设计者：朱星晔
+
 #### 手小语
 
 常驻分社微信群的陪伴伙伴，陪聊也陪猜手语。
@@ -114,6 +121,13 @@ ShouYuLove
 
 地址：[进入故事接龙](https://shouyulove.cn/storychain/)
 设计者：黄雨琦
+
+#### 奶家麻将
+
+玩奶麻需要经常点击屏幕，有助于锻炼手指灵活性，可以提高手语能力。
+
+地址：[进入奶家麻将](https://shouyulove.cn/NaiMahjong/)
+设计者：王宁静
 
 #### 飞手传书
 
@@ -202,14 +216,6 @@ ShouYuLove
 
 地址：pkuknow.cn/thu
 设计者：涂增基
-
-#### 奶家麻将
-
-玩奶麻需要经常点击屏幕，有助于锻炼手指灵活性，可以提高手语能力。
-
-地址：[进入奶家麻将](https://shouyulove.cn/NaiMahjong/)
-设计者：王宁静
-作品集署名：显示
 
 ### 心创组
 

@@ -61,7 +61,7 @@ def parse_content(text=None):
     projects = []
     identifiers = {"以手寻语 SignTrace": "signtrace", "分社手语词典": "dictionary",
                    "小爱同学的物资小屋": "xiaoai-warm-cabin", "手语视听说": "shouyu-shitingshuo",
-                   "手小语": "shouxiaoyu",
+                   "手语分社族谱": "tree", "手小语": "shouxiaoyu",
                    "骷髅牌": "skull", "指间趣游 SignPlay": "signplay", "飞手传书": "flyinghands",
                    "传情会意-手语版": "chuanqinghuiyi", "炸飞机": "bombplane", "水果炸弹": "fruitbomb",
                    "巴巴爸爸": "barbapapa", "行动代号": "codenames", "雪豹凶杀案": "snowleopard",
