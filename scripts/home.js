@@ -107,6 +107,7 @@
     const lean = Math.max(-16, Math.min(16, (x1 - x0) / Math.max(1, y1 - y0) * 12)) * flying
                + Math.sin(y / 90) * 9 * flying + (pointer.x * 7 + Math.sin(now * 1.1) * 2.5) * rest;
     const bob = Math.sin(now * 1.25) * size * .022 * rest;
+    heart.classList.toggle('in-transit', rest === 0);
     heart.style.width = size.toFixed(1) + 'px';
     heart.style.setProperty('--rest', rest.toFixed(2));
     heart.style.transform = `translate3d(${(x - size / 2).toFixed(1)}px,${(y - size * HEART_RATIO / 2 + bob).toFixed(1)}px,0) rotate(${lean.toFixed(1)}deg)`;
@@ -136,11 +137,12 @@
     if (current < end.y - 260) armed = true;
     if (!armed || current < end.y - 1.5) return;
     armed = false;
+    const edge = root.clientWidth - 22;
     for (let i = 0; i < 9; i++) {
       const spark = document.createElement('div'), angle = -Math.PI / 2 + (i / 8 - .5) * 2.6 + (Math.random() - .5) * .3;
       const reach = end.size * (.8 + Math.random() * .6);
       // On a narrow screen a spark must not fly past the page edge, or the page would scroll sideways for a moment.
-      const edge = root.clientWidth - 22, drift = Math.max(22 - end.x, Math.min(edge - end.x, Math.cos(angle) * reach));
+      const drift = Math.max(22 - end.x, Math.min(edge - end.x, Math.cos(angle) * reach));
       spark.className = 'spark heart-art';
       spark.style.cssText = `left:${end.x}px;top:${end.y}px;--s:${(end.size * (.1 + Math.random() * .1)).toFixed(0)}px;--x:${drift.toFixed(0)}px;--y:${(Math.sin(angle) * reach).toFixed(0)}px;--r:${(Math.random() * 90 - 45).toFixed(0)}deg;--d:${(Math.random() * .18).toFixed(2)}s`;
       spark.innerHTML = sparkArt;
@@ -164,7 +166,8 @@
 
   onFrame((now, delta) => {
     if (current === null) return false;
-    const goal = target();
+    // Read the viewport before changing transforms, so each hand doesn't force a style flush.
+    const goal = target(), top = scrollY, height = innerHeight, onTouch = touch.matches;
     current += (goal - current) * Math.min(1, delta * 10);
     if (Math.abs(goal - current) < .3) current = goal;
     light();
@@ -173,16 +176,17 @@
     // The hands shift a few pixels against the pointer, like paper on a second layer. A touch screen has no
     // pointer to follow, so there they float slowly on their own, and the first hand lags a little behind the scroll.
     hands.forEach((hand, index) => {
+      if (hand.classList.contains('out-of-view')) return;
       let x = -pointer.x * 7, y = -pointer.y * 5;
-      if (touch.matches) {
+      if (onTouch) {
         x = Math.sin(now * .7 + index * 2) * 4;
-        y = Math.sin(now * .95 + index * 2) * 5 + (index ? 0 : Math.min(scrollY, 320) * .06);
+        y = Math.sin(now * .95 + index * 2) * 5 + (index ? 0 : Math.min(top, 320) * .06);
       }
       hand.style.setProperty('--px', x.toFixed(1)); hand.style.setProperty('--py', y.toFixed(1));
     });
     // Scroll and resize wake us. Keep the gentle motion while either hand is in view.
     return current !== goal || current < start.y + firstLeg || current > end.y - lastLeg ||
-      scrollY < innerHeight * 1.3 || scrollY > range - innerHeight * 1.3;
+      top < height * 1.3 || top > range - height * 1.3;
   });
 
   let pending = 0;

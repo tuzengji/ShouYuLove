@@ -121,7 +121,8 @@
 .route-done { stroke: var(--heart-line); }
 #heart { position: absolute; top: 0; left: 0; z-index: 4; display: none; pointer-events: none; will-change: transform; }
 .route-on #heart { display: block; }
-.route-on .rest-heart { visibility: hidden; }
+.route-on .rest-heart { display: none; }
+.route-on .rest-heart .boil > *, #heart.in-transit .rays .boil > * { animation: none; }
 #heart.is-arriving .heart-in { animation: heart-in .85s var(--spring) .4s both; }
 @keyframes heart-in { from { transform: scale(0) rotate(-30deg); opacity: 0; } }
 .heart-art { animation: beat 2.8s ease-in-out infinite; }
@@ -138,5 +139,5 @@
 @media (prefers-reduced-motion: reduce) {
   .js .dream i { opacity: 1; }
   .route-on #heart, .route-on .route-done, .spark { display: none; }
-  .route-on .rest-heart { visibility: visible; }
+  .route-on .rest-heart { display: inline; }
 }

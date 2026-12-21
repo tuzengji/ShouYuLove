@@ -45,6 +45,11 @@ const SylNext = (() => {
       for (const entry of entries) if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) { entry.target.classList.add('is-in'); seen.unobserve(entry.target); }
     }, { rootMargin: '0px 0px -7% 0px', threshold: .12 });
     hidden.forEach((element) => seen.observe(element));
+    // Only keep the large hand and mascot drawings animated near the viewport.
+    const drawings = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('out-of-view', !entry.isIntersecting);
+    }, { rootMargin: '80px 0px' });
+    document.querySelectorAll('.hand, .mascot').forEach(element => drawings.observe(element));
   } else hidden.forEach((element) => element.classList.add('is-in'));
 
   // A work lights up under a mouse or under keyboard focus, never from a touch (which would leave it stuck on).

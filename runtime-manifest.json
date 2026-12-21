@@ -58,20 +58,20 @@
       "sha256": "ed9b3c46da055899b6ef63f4b254afed14eac12020b577754fce8e71a365eed6"
     },
     "index.html": {
-      "bytes": 199830,
-      "sha256": "a00432ca3a9d357d35a2c66f9c1e61ac4a2e1183d34fda3efa4208aacb12ae9e"
+      "bytes": 202469,
+      "sha256": "f4253ed9ef413284bfd6897effdd20fd96907f2444386fcbd404d15dadd338b1"
     },
     "index.html.gz": {
-      "bytes": 63007,
-      "sha256": "77a24c4a4b835422dab8b1b2aa01b82026f4cf0192ed9d296ba7dbd786f0c303"
+      "bytes": 63321,
+      "sha256": "a117d1be1ac57fd47dc65a8d23383781dd2e82e73813ace7063cf2989243e36c"
     },
     "portfolio/index.html": {
-      "bytes": 157578,
-      "sha256": "cf743a709a38009a5808f51e125b87d96970126cf2c6caae481232796209723e"
+      "bytes": 159810,
+      "sha256": "ac4313447dcaff7e8f1f6e340a458314e855c124b2b55743b0d37a948a4da41a"
     },
     "portfolio/index.html.gz": {
-      "bytes": 48419,
-      "sha256": "e86ba11756294f84f83bd1929673da059badfec2601c017a2aaadec25a2e2a27"
+      "bytes": 48567,
+      "sha256": "358e416058c4112a39b601b6be5790f7b0d6b669f2114318f9f7675f5afc2dd9"
     },
     "portfolio/projects.json": {
       "bytes": 1066,
@@ -5594,5 +5594,5 @@
       "sha256": "52e5b33b1ec6f1d62c155a364581c365554655400d313e13d551540294f5cb5c"
     }
   },
-  "bytes": 222255386
+  "bytes": 222260719
 }

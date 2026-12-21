@@ -24,12 +24,19 @@ def check_motion(page, mobile):
     page.evaluate("heartWrites = 0")
     page.wait_for_timeout(200)
     assert page.evaluate("heartWrites === 0"), "Resting heart still receiving style updates"
+    assert page.locator(".hand.out-of-view").count() == 2
+    assert page.locator("#heart.in-transit").count() == 1
     assert page.evaluate("""() => !document.getAnimations().some(a =>
         a.playState === 'running' && a.animationName === 'boil' &&
-        a.effect.target.closest('.tile:not(.is-lit)'))""")
+        a.effect.target.closest('.tile:not(.is-lit), .hand, #heart .rays'))""")
     if not mobile:
         page.locator("#work-naimahjong").hover()
-    page.wait_for_selector(".tile.is-lit .tile-pen", state="attached")
+    page.wait_for_function("""() => {
+        const tile = document.querySelector('.tile.is-lit');
+        return tile && tile.querySelector('.tile-float').getAnimations().some(
+            a => a.animationName === 'pen-float' && a.playState === 'running') &&
+            tile.querySelectorAll('.tile-pen .boil > *').length === 3;
+    }""")
     page.evaluate("window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})")
     page.wait_for_selector(".spark", state="attached", timeout=3000)
     assert page.evaluate("""() => {
@@ -41,9 +48,15 @@ def check_motion(page, mobile):
     page.emulate_media(reduced_motion="reduce")
     page.wait_for_selector("html.route-still")
     assert page.locator(".spark").count() == 0 and not page.locator("#heart").is_visible()
+    assert page.evaluate("""() => [...document.querySelectorAll('.hand .rest-heart')].every(heart =>
+        getComputedStyle(heart).display !== 'none' &&
+        [...heart.querySelectorAll('.boil > *')].map(e => getComputedStyle(e).opacity).join() === '1,0,0')""")
     page.emulate_media(reduced_motion="no-preference")
     page.wait_for_selector("html.route-on")
     scroll_to(page, ".mast")
+    page.wait_for_selector(".hand--give:not(.out-of-view)")
+    assert page.evaluate("""() => [...document.querySelectorAll('.rest-heart')].every(
+        e => getComputedStyle(e).display === 'none')""")
     page.locator(".mast .fb-open").click()
     page.wait_for_selector("#feedback[open]")
     page.keyboard.press("Escape")
@@ -96,6 +109,14 @@ def check_page(page, origin, route, mobile):
         assert page.locator(".portfolio-link:not([data-project])").count() == 0
         page.locator('.chips a[href="#portfolio-games"]').click()
         page.wait_for_url("**/#portfolio-games")
+        page.wait_for_selector(".mascot.out-of-view", state="attached")
+        assert page.evaluate("""() => !document.getAnimations().some(a =>
+            a.playState === 'running' && a.effect.target.closest('.mascot .boil'))""")
+        scroll_to(page, ".mascot")
+        page.wait_for_selector(".mascot:not(.out-of-view)")
+        page.locator(".mascot").click()
+        page.wait_for_selector(".mascot.is-spun", state="attached")
+        page.wait_for_selector(".mascot.is-spun", state="detached")
     assert not errors, errors
     return sorted(set(width for width, _ in icons))
 

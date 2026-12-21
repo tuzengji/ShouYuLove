@@ -334,8 +334,11 @@ def hand_svg(rest_heart=True):
 
 def pen_svg():
     """Laid over an icon and drawn in on hover: the crayon loop, then a small heart and two rays at the corner."""
+    # The heart floats as a whole SVG. Transforming its <use> every frame forces SVG layout.
     return (f'<svg class="tile-pen" viewBox="0 0 100 100" aria-hidden="true"><g class="loop">{boil("loop")}</g>'
-            '<use class="pop-rays" href="#sk-pop-rays"/><g class="pop-heart"><use href="#sk-pop-heart"/></g></svg>')
+            '<use class="pop-rays" href="#sk-pop-rays"/></svg>'
+            '<svg class="tile-float" viewBox="0 0 100 100" aria-hidden="true">'
+            '<use class="pop-heart" href="#sk-pop-heart"/></svg>')
 
 
 def underline(index):

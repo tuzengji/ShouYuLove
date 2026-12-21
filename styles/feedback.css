@@ -25,6 +25,7 @@
   transition: opacity .3s, transform .55s var(--spring), box-shadow .3s var(--glide), visibility 0s .3s; }
 .fb-fab.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .fb-on .fb-fab { opacity: 0; }
+.fb-fab:not(.is-on) .boil > *, .fb-on .fb-fab .boil > * { animation: none; }
 .note-art { flex: none; width: 36px; height: 36px; overflow: visible; }
 .note-wash { fill: var(--coral); }
 .note-heart { fill: #dcb9bb; }
