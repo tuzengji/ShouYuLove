@@ -3,6 +3,9 @@ const SylNext = (() => {
   const root = document.documentElement;
   root.classList.add('js');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Reading MediaQueryList.matches in a frame can precede Chrome's change event.
+  // Keep the animation loop on the last delivered preference until listeners run.
+  let reduced = still.matches;
   // x, y run from -1 to 1 across the viewport and ease toward the real pointer.
   const pointer = { x: 0, y: 0, goalX: 0, goalY: 0 };
   addEventListener('pointermove', (event) => {
@@ -16,16 +19,22 @@ const SylNext = (() => {
     frame = 0;
     const delta = Math.min(.05, before ? (now - before) / 1000 : .016);
     before = now;
-    const ease = still.matches ? 1 : Math.min(1, delta * 5);
+    const ease = reduced ? 1 : Math.min(1, delta * 5);
     pointer.x += (pointer.goalX - pointer.x) * ease; pointer.y += (pointer.goalY - pointer.y) * ease;
-    for (const task of tasks) task(now / 1000, delta);
-    // With reduced motion each wake paints a single frame.
-    if (!still.matches && !document.hidden) frame = requestAnimationFrame(tick);
+    // A task requests the next frame only while it still has motion to draw.
+    let moving = false;
+    for (const task of tasks) if (task(now / 1000, delta)) moving = true;
+    if (moving && !reduced && !document.hidden) frame = requestAnimationFrame(tick);
   }
-  const wake = () => { if (!frame) { before = 0; frame = requestAnimationFrame(tick); } };
+  const wake = () => {
+    if (!frame && tasks.size && !document.hidden) { before = 0; frame = requestAnimationFrame(tick); }
+  };
   const onFrame = (task) => { tasks.add(task); wake(); };
-  document.addEventListener('visibilitychange', wake);
-  still.addEventListener?.('change', wake);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
+    else wake();
+  });
+  still.addEventListener?.('change', event => { reduced = event.matches; wake(); });
   addEventListener('resize', wake);
 
   // Reveal once, when the element first comes into view.
@@ -56,7 +65,7 @@ const SylNext = (() => {
   function spotlight() {
     queued = 0;
     let best = null;
-    if (touch.matches && !still.matches) {
+    if (touch.matches && !reduced) {
       const middle = innerHeight * .5;
       let nearest = innerHeight * .22;
       for (const tile of tiles) {

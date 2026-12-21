@@ -5,11 +5,11 @@
   const root = document.documentElement, id = (name) => document.getElementById(name);
   const from = id('heart-from'), to = id('heart-to'), route = id('route'), heart = id('heart');
   const hands = document.querySelectorAll('.hand');
-  if (!from || !to || !route.querySelector('path').getPointAtLength) return;
+  if (!from || !to || !route || !heart) return;
   const [ahead, done] = route.querySelectorAll('path');
   const clip = route.querySelector('clipPath rect');
   const HEART_RATIO = 90 / 104;
-  let table = [], start, end, firstLeg, lastLeg, transit, current = null;
+  let table = [], sampledPath, start, end, firstLeg, lastLeg, transit, range, current = null;
 
   // Offsets ignore transforms, so entrance animations do not skew the measurement.
   const centre = (element) => {
@@ -19,8 +19,36 @@
   };
   const ease = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
+  // Walk the same rounded cubic segments we paint. Keep the original 4px arc-length
+  // spacing: the tilt depends on the distance between two neighbouring samples.
+  function sampleRoute(ax, ay, curves) {
+    const samples = [ax, ay], spacing = 4;
+    let previousX = ax, previousY = ay, length = 0, next = spacing;
+    for (const [bx, by, cx, cy, ex, ey] of curves) {
+      const steps = Math.max(32, Math.ceil((Math.abs(ex - ax) + Math.abs(ey - ay)) / 1.4));
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
+        const x = a * ax + b * bx + c * cx + e * ex;
+        const y = a * ay + b * by + c * cy + e * ey;
+        const dx = x - previousX, dy = y - previousY, step = Math.sqrt(dx * dx + dy * dy);
+        while (step > 0 && next <= length + step) {
+          const fraction = (next - length) / step;
+          samples.push(previousX + fraction * dx, previousY + fraction * dy);
+          next += spacing;
+        }
+        previousX = x; previousY = y; length += step;
+      }
+      ax = ex; ay = ey;
+    }
+    samples.push(ax, ay);
+    return samples;
+  }
+
   function build() {
-    const width = root.clientWidth, height = root.scrollHeight;
+    // The absolutely positioned SVG can still have the previous viewport's height.
+    const width = root.clientWidth, height = document.body.offsetHeight;
+    range = height - innerHeight;
     start = centre(from); end = centre(to);
     const gutter = document.querySelector('[data-stop] .wrap').getBoundingClientRect().left;
     const weave = gutter >= 110;
@@ -40,25 +68,28 @@
     const first = points[0], last = points[points.length - 1];
     const r = (n) => Math.round(n * 10) / 10;
     // Leave the palm sideways, toward the reader; arrive in the other palm from above.
-    let d = `M${r(start.x)} ${r(start.y)}C${r(start.x - (start.x - first.x) * .5)} ${r(start.y + (first.y - start.y) * .12)} ${r(first.x)} ${r(start.y + (first.y - start.y) * .5)} ${r(first.x)} ${r(first.y)}`;
+    const curves = [[start.x - (start.x - first.x) * .5, start.y + (first.y - start.y) * .12,
+      first.x, start.y + (first.y - start.y) * .5, first.x, first.y].map(r)];
     for (let i = 1; i < points.length; i++) {
       const p = points[i - 1], q = points[i], m = r((p.y + q.y) / 2);
-      d += `C${r(p.x)} ${m} ${r(q.x)} ${m} ${r(q.x)} ${r(q.y)}`;
+      curves.push([r(p.x), m, r(q.x), m, r(q.x), r(q.y)]);
     }
-    d += `C${r(last.x)} ${r(last.y + (end.y - last.y) * .35)} ${r(end.x)} ${r(end.y - (end.y - last.y) * .8)} ${r(end.x)} ${r(end.y)}`;
+    curves.push([last.x, last.y + (end.y - last.y) * .35,
+      end.x, end.y - (end.y - last.y) * .8, end.x, end.y].map(r));
+    const d = `M${r(start.x)} ${r(start.y)}C` + curves.map(curve => curve.join(' ')).join('C');
+    firstLeg = Math.min(first.y - start.y, 320); lastLeg = Math.min(end.y - last.y, 320);
+    if (!still.matches && sampledPath !== d) {
+      table = sampleRoute(r(start.x), r(start.y), curves);
+      sampledPath = d;
+    }
+    if (ahead.getAttribute('d') === d && route.getAttribute('viewBox') === `0 0 ${width} ${height}`) return;
     route.setAttribute('viewBox', `0 0 ${width} ${height}`);
     route.style.height = height + 'px';
     ahead.setAttribute('d', d); done.setAttribute('d', d);
     clip.setAttribute('width', width);
-    firstLeg = Math.min(first.y - start.y, 320); lastLeg = Math.min(end.y - last.y, 320);
-    table = [];
-    const length = ahead.getTotalLength();
-    for (let at = 0; at <= length; at += 4) { const p = ahead.getPointAtLength(at); table.push(p.x, p.y); }
-    table.push(end.x, end.y);
   }
 
   const target = () => {
-    const range = root.scrollHeight - innerHeight;
     return start.y + (end.y - start.y) * (range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0);
   };
 
@@ -79,13 +110,16 @@
     heart.style.width = size.toFixed(1) + 'px';
     heart.style.setProperty('--rest', rest.toFixed(2));
     heart.style.transform = `translate3d(${(x - size / 2).toFixed(1)}px,${(y - size * HEART_RATIO / 2 + bob).toFixed(1)}px,0) rotate(${lean.toFixed(1)}deg)`;
-    clip.setAttribute('height', Math.max(0, y).toFixed(1));
+    const walked = Math.max(0, y).toFixed(1);
+    if (clip.getAttribute('height') !== walked) clip.setAttribute('height', walked);
   }
 
   function refresh() {
     build();
     if (still.matches) {
       current = null;
+      hands.forEach(hand => { hand.style.removeProperty('--px'); hand.style.removeProperty('--py'); });
+      document.querySelectorAll('.spark').forEach(spark => spark.remove());
       root.classList.remove('route-on'); root.classList.add('route-still');
       clip.setAttribute('height', 0);
     } else {
@@ -129,15 +163,13 @@
   }
 
   onFrame((now, delta) => {
-    if (!start) return;
-    if (current !== null) {
-      const goal = target();
-      current += (goal - current) * Math.min(1, delta * 10);
-      if (Math.abs(goal - current) < .3) current = goal;
-      place(current, now);
-      arrive();
-    }
+    if (current === null) return false;
+    const goal = target();
+    current += (goal - current) * Math.min(1, delta * 10);
+    if (Math.abs(goal - current) < .3) current = goal;
     light();
+    place(current, now);
+    arrive();
     // The hands shift a few pixels against the pointer, like paper on a second layer. A touch screen has no
     // pointer to follow, so there they float slowly on their own, and the first hand lags a little behind the scroll.
     hands.forEach((hand, index) => {
@@ -148,6 +180,9 @@
       }
       hand.style.setProperty('--px', x.toFixed(1)); hand.style.setProperty('--py', y.toFixed(1));
     });
+    // Scroll and resize wake us. Keep the gentle motion while either hand is in view.
+    return current !== goal || current < start.y + firstLeg || current > end.y - lastLeg ||
+      scrollY < innerHeight * 1.3 || scrollY > range - innerHeight * 1.3;
   });
 
   let pending = 0;
@@ -159,5 +194,9 @@
   addEventListener('scroll', wake, { passive: true });
   still.addEventListener?.('change', schedule);
   document.fonts?.ready.then(schedule);
-  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.querySelector('main'));
+  if (window.ResizeObserver) {
+    const sizes = new ResizeObserver(schedule);
+    sizes.observe(document.querySelector('main'));
+    sizes.observe(document.body);
+  }
 })();

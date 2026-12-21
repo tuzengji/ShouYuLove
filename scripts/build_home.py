@@ -18,8 +18,8 @@ in line (work pictures, site icons, categories and descriptions; see scripts/leg
 import argparse
 import ast
 import functools
+import gzip
 import hashlib
-import io
 import json
 import html
 import re
@@ -28,10 +28,10 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 from fontTools import subset
-from PIL import Image
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
+import home_icons
 import icon_riso
 import legacy_pages
 import sketch
@@ -50,15 +50,15 @@ SLUGS = {"核心创意": "core", "手语游戏": "games", "心创组": "internal
 MEMBERS_TITLE = "心创组第一届成员"
 BRAND_MARK = ROOT / "project-logos/20261012-主站-把爱递给你/shouyulove.svg"
 # Open-licensed typefaces (SIL OFL 1.1), kept outside Git in output/font-source/. Each is cut down to the pages'
-# characters and to the one weight the design uses: (file, source, weight, Latin only).
+# characters and to the one weight the design uses: (file, source, weight).
 # Headings are set in a Song face with real contrast, running text in a plain sans that stays crisp when small,
 # and the Latin wordmark in an old-style italic.
 FONT_SOURCE = ROOT / "output/font-source"
 GOOGLE_FONTS = "https://github.com/google/fonts/raw/main/ofl/"
 FONTS = {
-    "SylSans": ("NotoSansSC[wght].ttf", GOOGLE_FONTS + "notosanssc/NotoSansSC%5Bwght%5D.ttf", 400, False),
-    "SylSong": ("NotoSerifSC[wght].ttf", GOOGLE_FONTS + "notoserifsc/NotoSerifSC%5Bwght%5D.ttf", 600, False),
-    "SylLatin": ("CormorantGaramond-Italic[wght].ttf", GOOGLE_FONTS + "cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf", 500, True),
+    "SylSans": ("NotoSansSC[wght].ttf", GOOGLE_FONTS + "notosanssc/NotoSansSC%5Bwght%5D.ttf", 400),
+    "SylSong": ("NotoSerifSC[wght].ttf", GOOGLE_FONTS + "notoserifsc/NotoSerifSC%5Bwght%5D.ttf", 600),
+    "SylLatin": ("CormorantGaramond-Italic[wght].ttf", GOOGLE_FONTS + "cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf", 500),
 }
 FONT_SLOT = "<!--fonts-->"
 # Each work's drawing is printed in two slipped plates, ink and colour (scripts/icon_riso.py), straight on the page.
@@ -72,7 +72,9 @@ ICON_SETS = {
     "shouyu-shitingshuo": "20261127-shouyu-shitingshuo", "sixiancard": "20261212-sixiancard",
     "storychain": "20261218-storychain", "tree": "20261219-tree",
 }
-ICON_SIZE = 320
+ICON_SIZE = home_icons.SIZES[-1]
+ICON_INDEX = ROOT / "project-logos" / icon_riso.SET / "webp-index.json"
+PREVIEW_INDEX = ROOT / "output/home-icon-index.json"
 ICP_RECORD = "京ICP备2026010742号-3"
 ICP_URL = "https://beian.miit.gov.cn/"
 COMPLIANCE_LINES = (
@@ -203,27 +205,33 @@ def icon_master(project_id):
     return printed
 
 
+@functools.lru_cache(maxsize=1)
+def icon_indexes():
+    return home_icons.load_index(ICON_INDEX), home_icons.load_index(PREVIEW_INDEX)
+
+
 @functools.lru_cache(maxsize=None)
+def icon_variants(project_id):
+    master = icon_master(project_id).read_bytes()
+    signature = hashlib.sha256(master).hexdigest()
+    cached = next((index[project_id] for index in icon_indexes()
+                   if index.get(project_id, {}).get("master") == signature), {})
+    return home_icons.render(project_id, master, ASSETS, cached)
+
+
 def icon_art(project_id):
-    """The drawing alone, trimmed and centred on a transparent square: (address, WebP bytes)."""
-    mark = Image.open(icon_master(project_id)).convert("RGBA")
-    bounds = mark.getchannel("A").point(lambda value: 255 if value >= 128 else 0).getbbox()
-    assert bounds, project_id
-    mark = mark.crop(bounds)
-    scale = ICON_SIZE / max(mark.size)
-    mark = mark.resize((round(mark.width * scale), round(mark.height * scale)), Image.Resampling.LANCZOS)
-    picture = Image.new("RGBA", (ICON_SIZE, ICON_SIZE), (0, 0, 0, 0))
-    picture.paste(mark, ((ICON_SIZE - mark.width) // 2, (ICON_SIZE - mark.height) // 2), mark)
-    data = io.BytesIO()
-    picture.save(data, "WEBP", quality=92, method=6)
-    address = f"assets/next-icon-{project_id}.{hashlib.sha256(data.getvalue()).hexdigest()[:10]}.webp"
-    return address, data.getvalue()
+    return icon_variants(project_id)[0][ICON_SIZE]
 
 
 def tile(project, constants, *, order=0, credit=True, tracked=False, featured=False):
     """One work. With `tracked`, links carry the portfolio's click-tracking hooks; `featured` rubs a highlighter patch in under it."""
+    images, _ = icon_variants(project["id"])
+    candidates = ", ".join(f"/{address} {width}w" for width, (address, _) in images.items())
+    # Allow for the 1.1x hover enlargement of the 86%-wide drawing in each tile.
+    sizes = "(min-width:1040px) 80px, 69px" if tracked else "(min-width:1000px) 100px, 69px"
     icon = (f'<span class="tile-art">'
-            f'<img class="tile-icon" src="/{icon_art(project["id"])[0]}" alt="" width="{ICON_SIZE}" height="{ICON_SIZE}" '
+            f'<img class="tile-icon" src="/{images[ICON_SIZE][0]}" srcset="{candidates}" sizes="{sizes}" '
+            f'alt="" width="{ICON_SIZE}" height="{ICON_SIZE}" '
             f'loading="lazy" decoding="async"/>{sketch.pen_svg()}</span>')
     title = f'<h3 id="work-{project["id"]}"><span>{escape(project["title"])}</span></h3>'
     by = ('<p class="tile-by">设计者：' + " ".join(f"<span>{escape(name)}</span>" for name in project["designers"].split()) + "</p>") if credit else ""
@@ -392,34 +400,64 @@ def uncovered(document):
     return sorted(missing)
 
 
-def typefaces(documents):
-    """Cut each typeface to the pages' characters and its one weight.
+def font_usage(pages):
+    """Title and hero text have smaller character sets. Body copy includes data-* notices."""
+    home, portfolio = (BeautifulSoup(pages[name], "html.parser")
+                       for name in ("index.html", "portfolio/index.html"))
 
-    Returns the markup that loads them before first paint, and the addresses of the files it wrote.
-    """
-    characters = "".join(sorted(set().union(*(page_characters(document) for document in documents))))
-    links, faces = [], []
-    for family, (_, _, weight, latin_only) in FONTS.items():
-        source = font_file(family)
-        text = "".join(char for char in characters if ord(char) < 0x250) if latin_only else characters
+    def text(document, selector):
+        return "".join(node.get_text() for node in document.select(selector))
+
+    title = "h1,h2,h3,h4,.dream,.members,.word,.brand,.chips"
+    all_chars = set().union(*(page_characters(doc) for doc in pages.values()))
+    return {
+        "SylSans": all_chars,
+        "SylSong": set(text(home, title) + text(portfolio, title) + string.digits),
+        "SylLatin": {char for char in all_chars if ord(char) < 0x250},
+        "HeroSans": set(text(home, ".mast,.hero-id")),
+        "HeroSong": set(text(home, ".hero h1 .ch")),
+        "HeroLatin": set(text(home, ".hero h1 .latin")),
+    }
+
+
+def typefaces(pages):
+    """Preload only the three hero subsets on the home page. The directory uses the shared faces."""
+    fonts = {}
+    for family, chars in font_usage(pages).items():
+        base = family.replace("Hero", "Syl")
+        source = font_file(base)
+        weight = FONTS[base][2]
+        text = "".join(sorted(chars))
         digest = hashlib.sha256(f"{text}{source.name}{source.stat().st_size}{weight}".encode()).hexdigest()[:10]
         address = f"assets/next-{family.lower()}.{digest}.woff2"
         target = ASSETS / address.removeprefix("assets/")
         if not target.exists():
             options = subset.Options(flavor="woff2", layout_features=["*"], notdef_outline=True)
             font = subset.load_font(str(source), options)
+            font.recalcTimestamp = False
             subsetter = subset.Subsetter(options)
             subsetter.populate(text=text)
             subsetter.subset(font)
-            # Subset first: pinning the weight of a full CJK variable font is slow, of a few hundred glyphs instant.
             font = instancer.instantiateVariableFont(font, {"wght": weight})
             target.parent.mkdir(parents=True, exist_ok=True)
             subset.save_font(font, str(target), options)
-        links.append(f'<link rel="preload" as="font" type="font/woff2" href="/{address}" crossorigin/>')
-        faces.append(f"@font-face{{font-family:{family};font-style:normal;font-weight:400;font-display:block;"
-                     f"src:url(/{address}) format('woff2')}}")
-    addresses = re.findall(r'href="/(assets/[^"]+)"', "".join(links))
-    return "".join(links) + "<style>" + "".join(faces) + "</style>", addresses
+        with TTFont(target, lazy=True) as font:
+            glyphs = font.getBestCmap()
+            missing = {ch for ch in chars if ord(ch) > 32 and ord(ch) not in glyphs}
+            assert not missing, f"{family} missing {missing}"
+        fonts[family] = address
+
+    def markup(prefix):
+        links, faces = [], []
+        for family, address in fonts.items():
+            if family.startswith(prefix):
+                links.append(f'<link rel="preload" as="font" type="font/woff2" href="/{address}" crossorigin/>')
+            if family.startswith(prefix) or family in FONTS:
+                faces.append(f"@font-face{{font-family:{family};font-style:normal;font-weight:400;font-display:block;"
+                             f"src:url(/{address}) format('woff2')}}")
+        return "".join(links) + "<style>" + "".join(faces) + "</style>"
+
+    return {"index.html": markup("Hero"), "portfolio/index.html": markup("Syl")}, list(fonts.values())
 
 
 def record(names):
@@ -445,6 +483,8 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "output/home-preview", help="preview directory")
     parser.add_argument("--site", action="store_true", help="write the site's own pages and update the runtime manifests")
     arguments = parser.parse_args()
+    icon_indexes.cache_clear()
+    icon_variants.cache_clear()
     parse_content, constants = shared_build()
     source = source_path(ROOT).read_text(encoding="utf-8")
     content = parse_content(source)
@@ -454,12 +494,15 @@ def main():
         assert not missing, f"{name} uses characters the typefaces lack: " + "".join(missing)
     # Fonts and icons are named by their content and live with the site's other versioned assets,
     # so the preview (which links to that directory) and the site serve the very same files.
-    faces, assets = typefaces(pages.values())
+    faces, assets = typefaces(pages)
+    icon_index = {}
     for project in content["projects"]:
-        address, data = icon_art(project["id"])
-        (ASSETS / address.removeprefix("assets/")).write_bytes(data)
-        assets.append(address)
-    pages = {name: document.replace(FONT_SLOT, faces) for name, document in pages.items()}
+        images, icon_index[project["id"]] = icon_variants(project["id"])
+        for address, data in images.values():
+            legacy_pages.write(address, data)
+            assets.append(address)
+    home_icons.save_index(ICON_INDEX if arguments.site else PREVIEW_INDEX, icon_index)
+    pages = {name: document.replace(FONT_SLOT, faces[name]) for name, document in pages.items()}
     # The click collector accepts only the IDs listed in this release's catalog.
     pages["portfolio/projects.json"] = json.dumps(
         {p["id"]: p["title"] for p in content["projects"]}, ensure_ascii=False, indent=2) + "\n"
@@ -468,17 +511,22 @@ def main():
     out = ROOT if arguments.site else arguments.out.resolve()
     if not arguments.site and (out / "portfolio").is_symlink():
         (out / "portfolio").unlink()
+    compressed = []
     for name, document in pages.items():
+        data = document.encode("utf-8")
         (out / name).parent.mkdir(parents=True, exist_ok=True)
-        (out / name).write_text(document, encoding="utf-8")
-        print(f"{out / name}  {len(document.encode('utf-8')):,} bytes")
+        (out / name).write_bytes(data)
+        if name.endswith(".html"):
+            compressed.append(name + ".gz")
+            (out / (name + ".gz")).write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
+        print(f"{out / name}  {len(data):,} bytes")
     print(f"{len(assets)} fonts and icons  {sum((ROOT / SHARED / address).stat().st_size for address in assets):,} bytes")
     if arguments.site:
         manifest = json.loads((ROOT / "runtime-manifest.json").read_text(encoding="utf-8"))
         masters = {project["id"]: icon_master(project["id"]) for project in content["projects"]}
         older = legacy_pages.refresh(content, masters, manifest["routes"], manifest["files"])
         print(f"{len(older)} files written or edited for the older pages")
-        record([*pages, *(f"{SHARED}/{address}" for address in assets), *older])
+        record([*pages, *compressed, *(f"{SHARED}/{address}" for address in assets), *older])
         sync_snapshot(ROOT, source)
         return
     for name, target in [("assets", ASSETS), ("sites", ROOT / "sites")]:

@@ -1,5 +1,8 @@
 # Preserve bytes in the runtime manifest across clone/checkouts.
 /index.html -text
+/index.html.gz -text
+/portfolio/index.html -text
+/portfolio/index.html.gz -text
 /_payload.json -text
 /projects/** -text
 /the-studio/** -text

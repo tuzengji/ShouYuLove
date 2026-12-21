@@ -119,6 +119,7 @@ a.tile:focus-visible { outline-offset: 8px; }
 .tile.is-lit .tile-icon { transform: translateY(-7%) scale(1.1) rotate(-5deg); }
 .tile.is-lit h3 span { background-size: 100% .52em; }
 .tile.is-lit .tile-pen { opacity: 1; transition-duration: .01s; }
+.tile:not(.is-lit) .tile-pen .boil > * { animation-play-state: paused; }
 .tile.is-lit .loop { animation: pen-loop .6s cubic-bezier(.45, .05, .25, 1) both; }
 .tile.is-lit .pop-heart { animation: pen-heart .55s var(--spring) .36s both; }
 .tile.is-lit .pop-rays { animation: pen-rays .4s var(--spring) .6s both; }
