@@ -2,15 +2,16 @@
 
 [以手予爱](https://shouyulove.cn/) 是北京大学学生爱心社手语分社心创组的介绍主页与作品导航，首页 `/` 与作品集 `/portfolio/` 是由 `scripts/build_home.py` 生成的二维手绘风轻量页面；`/the-studio/` 与 `/projects/<id>/` 仍是 Astra/Nuxt、GSAP 和 WebGL 的旧运行层。
 
-## 当前运行概览（2026-12-19）
+## 当前运行概览（2026-12-21）
 
-- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261219T044256Z-astra-home`（上一版本 `20261218T094113Z-astra-home`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **1,323 个运行文件、34 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `221,204,222` 字节。
+- **维护主机与当前版本**：部署于阿里云 `101.37.209.227`（`ssh shouyulove-aliyun`），当前运行发布为 `20261221T060254Z-astra-home`（上一版本 `20261221T054614Z-astra-home`）。精确运行白名单保存在 [runtime-manifest.json](runtime-manifest.json)：共 **1,385 个运行文件、34 条页面路由、5 个相对资源链接、2 条外部跳转**（`/where-to-study` 与 `/where-to-study/` 302 至 `https://39.96.206.228/`），合计 `222,260,719` 字节。
 - 共 28 个作品，分为核心创意 8 项、手语游戏 13 项、心创组 3 项、其他作品 4 项。正文和入口来自绑定原稿，公开副本为 `content-source.md`。
 - **静态资源**全部由主站 ECS 同域提供，包含 32 个旧页面使用的图片、音频和三维资源。[源站清单](origin-asset-manifest.json) 覆盖所有共享文件。旧 CDN 与 OSS 的发布记录见[迁移记录](docs/cdn-oss.md)。
 - **说明文档索引**：[当前运维状态](docs/operations-current.md) 汇总服务器职责与近期全部上线变更；[作品集维护说明](docs/portfolio-maintenance.md) 记录目录排版、图标、字体与多入口按钮约定；[迁移与维护](迁移与维护.md) 说明服务与数据边界；[部署说明](deploy/README.md) 说明白名单发布与回滚流程；[验证记录](VALIDATION.md) 归档各版本验收证据。
 
 ## 近期重要更新
 
+- 2026-12-21 缩短首页开场，分开加载首屏和正文字体。首页和作品集按屏幕选图，复用已生成的图标，预压缩两页 HTML。详见[实测与回滚记录](docs/operations-current.md)。
 - 2026-12-19 在「核心创意」的手小语前加入朱星晔设计的[手语分社族谱](https://shouyulove.cn/tree/#year)。[奶家麻将](https://shouyulove.cn/NaiMahjong/)移回「手语游戏」，紧接故事接龙。
 
 - 2026-12-18 收录黄雨琦设计的[故事接龙](https://shouyulove.cn/storychain/)。奶家麻将移至「其他作品」末尾，保留原署名。首页、作品集和点击目录现在一起构建。
@@ -25,9 +26,9 @@
 
 ## 页面结构、图标与加载机制
 
-作品集独立使用轻量 HTML，正式入口为 `/portfolio/`（旧 `/projects/` 308 跳转，详情页 `/projects/<id>/` 保留）。首屏直接展示图标、分类、名称、简介（或多入口按钮）与署名；首次绘制至少两秒后在后台加载完整原生三维场景，且不加载音乐。三维下载共用两路并发名额，页面隐藏后暂停新增下载、返回续载（见 [后台资源加载](docs/background-loading.md)）。首页只预载当前场景，心创组与页脚按需加载；版本化公共资源使用一年 `immutable` 缓存，HTML 和 payload 使用 `no-cache`。
+首页与作品集 `/portfolio/` 使用轻量 HTML，关闭 JavaScript 仍可访问项目。旧目录 `/projects/` 跳转至作品集，详情页 `/projects/<id>/` 保留。首屏仅预载标题、导航和身份说明用到的字形，正文与作品集复用同一组字体。版本化资源缓存一年，HTML 和 payload 使用 `no-cache`。
 
-主站标识采用 [把爱递给你](project-logos/20261012-主站-把爱递给你/README.md)（`syl-v1-1-giving-heart`），标签页图标为简化套印版。新版首页与作品集的作品图标为套印风格（`project-logos/20261127-套印/`，由 `scripts/icon_riso.py` 生成），标题用思源宋体、正文用思源黑体、西文字标用 Cormorant Garamond 斜体，构建时按页面用字裁剪。旧页面 `/the-studio/` 与 `/projects/<id>/` 仍用狮尾四季春·加糖（`syl-v1-1-shitingshuo` 子集覆盖 625 字）与 PSTimes。上面一段描述的是旧页面的加载机制，新版首页与作品集不加载三维场景。
+主站标识采用[把爱递给你](project-logos/20261012-主站-把爱递给你/README.md)。两页沿用手绘套印、思源宋体、思源黑体和 Cormorant Garamond 斜体。浏览器按图标大小和屏幕像素密度选择 160、224 或 320 像素的 WebP。旧页面 `/the-studio/` 与 `/projects/<id>/` 仍使用原有的[三维场景加载机制](docs/background-loading.md)。
 
 ## 验证、恢复与本地预览
 
@@ -50,7 +51,7 @@ python3 -B scripts/runtime_snapshot.py verify --directory output/runtime --exact
 ## 源码维护与测试
 
 - `scripts/content_source.py` 读取本机 `.content-source-path`（Git 忽略的一行绝对路径）绑定的正文源 MD，构建成功后自动同步仓库 `content-source.md` 副本。
-- `scripts/build_content.py` 生成页面、多入口卡片（`ENTRY_ICONS` / `project_entries_script`）与运行资源；`scripts/project_entries.js` 与 `styles/project-entries.css` 维护首页多按钮入口；`styles/shouyulove-v1-1-jieguo.css` 与 `styles/portfolio.css` 维护主站与作品集样式；`scripts/optimize_runtime.py` 应用场景队列、手机纹理和图标遮罩补丁；`scripts/fast_bootstrap.js` 衔接 HTML 与原生视图。
+- `python3 -B scripts/build_home.py` 生成本地预览。正式构建最后运行 `python3 -B scripts/build_home.py --site`，同时更新两页 HTML、压缩副本、图标、字体、点击目录及运行清单。图标按主图和编码器版本缓存，详见[作品集维护说明](docs/portfolio-maintenance.md)。
 - `build_content.py` 的完整内容重建原先依赖 `output/deployment/` 下的发布记录和 `主站版本归档/` 里的 V0 归档。这两处已分别于 2026-10-24 和 2026-12-03 按用户要求删除，完整重建已无法运行；旧页面的图标、分类名与简介由 `build_home.py --site` 调用 `legacy_pages.py` 在现有运行文件上增量同步。
 
 源码回归测试依赖 Python 3.13 与系统 Cairo（macOS Homebrew 位于 `/opt/homebrew/lib`）：
@@ -60,4 +61,4 @@ python3 -m pip install -r requirements-build.txt
 DYLD_LIBRARY_PATH=/opt/homebrew/lib python3 -B -m unittest discover -s tests -v
 ```
 
-浏览器回归脚本包括 `tests/project_navigation.js`（首页与作品集站内导航、返回及前进后退）、`tests/home_shortcut.js`（作品集手机右下角「添加到桌面」及浏览器安装指引）与 `tests/portfolio_scene.js`（作品集三维背景后置加载），它们针对旧版首页和作品集编写；新版两页的回归是 `python3 -B -m unittest discover -s tests -p "test_build_home.py"` 加无头浏览器核对。私有访问与点击统计维护见 [后台统计说明](docs/private-statistics.md)，第三方许可保留在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+安装 Playwright 并启动上面的本地预览后，运行 `python3 -B tests/check_home_browser.py --origin http://127.0.0.1:8038`。脚本覆盖两页的桌面、手机、窄屏和动态效果切换。私有访问与点击统计见[后台统计说明](docs/private-statistics.md)，第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
